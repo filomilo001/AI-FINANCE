@@ -122,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
             report=json.loads(raw)
             if report.get('mode')!='simulation' or report.get('real_trading') is not False:
                 return self.reply(503,{'status':'invalid_report'})
-            result=respond(payload.get('question'),report,reserve)
+            result=respond(payload.get('question'),report,reserve,payload.get('history'))
             return self.reply(200,result)
         except (ValueError,OSError,AttributeError):return self.reply(400,{'status':'invalid_or_unavailable'})
 if __name__=='__main__':
