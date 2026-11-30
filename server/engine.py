@@ -16,12 +16,13 @@ def step(old,price,stamp,strategy):
     if stamp<=old.get('stamp',0): return old
     cash=old.get('cash',INITIAL); qty=old.get('qty',0); fees=old.get('fees',0)
     action='WAIT'; pending=old.get('pending','WAIT')
-    if pending=='BUY' and not qty and cash>RESERVE+1:
+    if cash<RESERVE or qty<0 or not all(math.isfinite(v) for v in (cash,qty,fees)): raise ValueError('Invalid portfolio state')
+    if pending=='BUY' and not qty and cash>max(RESERVE+1,800):
         spend=min(100,cash-RESERVE); fee=spend*FEE
         cash-=spend; qty=(spend-fee)/price; fees+=fee; action='BUY'
     elif pending=='SELL' and qty:
         gross=qty*price; fee=gross*FEE; cash+=gross-fee; fees+=fee; qty=0; action='SELL'
-    assert cash>=RESERVE and qty>=0
+    if cash<RESERVE or qty<0: raise ValueError('Risk invariant violated')
     equity=cash+qty*price; peak=max(equity,old.get('peak',INITIAL))
     prev=old.get('price',price); change=price/prev-1
     signal='WAIT'
