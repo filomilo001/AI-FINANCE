@@ -7,13 +7,15 @@ import java.net.*;
 import java.io.*;
 import java.util.Locale;
 public class MainActivity extends Activity {
- TextView status; Button refresh;
+ TextView status; Button refresh; LinearLayout charts; final android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper()); final Runnable tick=new Runnable(){public void run(){if(refresh.isEnabled())load();handler.postDelayed(this,60000);}};
  public void onCreate(Bundle b){super.onCreate(b);
  ScrollView scroll=new ScrollView(this); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,64,32,32);scroll.addView(l);setContentView(scroll);
  TextView h=new TextView(this);h.setText("AI FINANCE — Simulation autonome");h.setTextSize(26);l.addView(h);
  refresh=new Button(this);refresh.setText("Actualiser le rapport");l.addView(refresh);refresh.setOnClickListener(v->load());
- status=new TextView(this);status.setTextSize(17);l.addView(status);
+ charts=new LinearLayout(this);charts.setOrientation(1);l.addView(charts);status=new TextView(this);status.setTextSize(17);l.addView(status);
  Button real=new Button(this);real.setText("Mode réel — verrouillé");real.setEnabled(false);l.addView(real);load();}
+ protected void onStart(){super.onStart();handler.postDelayed(tick,60000);}
+ protected void onStop(){handler.removeCallbacks(tick);super.onStop();}
  void load(){refresh.setEnabled(false);new Thread(()->{try{
  URL url=new URL("https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json?t="+System.currentTimeMillis());
  HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(15000);c.setUseCaches(false);
@@ -36,6 +38,7 @@ public class MainActivity extends Activity {
  JSONArray improvements=report.optJSONArray("improvement");s.append("\nAMÉLIORATION CONTINUE\n");
  if(improvements!=null)for(int i=0;i<improvements.length();i++){JSONObject p=improvements.getJSONObject(i);s.append(p.optString("asset")).append(" / ").append(p.optString("strategy")).append(" : ").append(p.optString("proposal")).append("\nAlertes : ").append(p.optJSONArray("warnings")).append("\n");}
  if(a.length()==0)s.append("\nAucun portefeuille initialisé.");
- runOnUiThread(()->{status.setText(s.toString());refresh.setEnabled(true);});
+ JSONArray hist=report.optJSONArray("history");
+ runOnUiThread(()->{status.setText(s.toString());charts.removeAllViews();if(hist!=null)for(int i=0;i<hist.length();i++){JSONObject item=hist.optJSONObject(i);if(item==null)continue;TextView label=new TextView(this);label.setText(item.optString("asset")+" / "+item.optString("strategy"));charts.addView(label);charts.addView(new EquityChart(this,item.optJSONArray("points")),new LinearLayout.LayoutParams(-1,150));}refresh.setEnabled(true);});
  }catch(Exception e){runOnUiThread(()->{status.setText("Aucun rapport vérifié disponible. "+e.getMessage());refresh.setEnabled(true);});}}).start();}
 }
