@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -34,6 +34,24 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if self.path=='/budget/limits':
+                import psycopg
+                from postgres_budget import reserve_in_transaction
+                with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=10) as conn:
+                    with conn.cursor() as cur:
+                        cur.execute('SELECT pg_advisory_xact_lock(7100526)')
+                        cur.execute('CREATE TEMP TABLE ai_budget_config (LIKE public.ai_budget_config INCLUDING ALL) ON COMMIT DROP')
+                        cur.execute('CREATE TEMP TABLE ai_budget_attempts (LIKE public.ai_budget_attempts INCLUDING ALL) ON COMMIT DROP')
+                        cur.execute('INSERT INTO ai_budget_config VALUES (1,false)')
+                        day=datetime.datetime.now(datetime.timezone.utc).date()
+                        disabled=not reserve_in_transaction(cur,'team','disabled',day)
+                        cur.execute('UPDATE ai_budget_config SET ready=true')
+                        team=all(reserve_in_transaction(cur,'team','t'+str(i),day) for i in range(4)) and not reserve_in_transaction(cur,'team','extra',day)
+                        copilot=all(reserve_in_transaction(cur,'copilot','c'+str(i),day) for i in range(5)) and not reserve_in_transaction(cur,'copilot','extra',day)
+                        cur.execute("INSERT INTO ai_budget_attempts SELECT 'old'||i, %s::date-1,'team' FROM generate_series(1,90) i",(day,))
+                        global_ok=reserve_in_transaction(cur,'team','last',day+datetime.timedelta(days=1)) and not reserve_in_transaction(cur,'copilot','overflow',day+datetime.timedelta(days=1))
+                    conn.rollback()
+                return self.reply(200,{'status':'validated' if all((disabled,team,copilot,global_ok)) else 'failed','disabled':disabled,'team':team,'copilot':copilot,'global':global_ok,'paid_call':False})
             if self.path=='/budget/validate':
                 import psycopg
                 with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=10) as conn:
