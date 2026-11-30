@@ -19,7 +19,7 @@ def respond(question,report,reserve):
         req=urllib.request.Request('https://api.openai.com/v1/responses',data=body,headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
         with urllib.request.urlopen(req,timeout=45) as response:data=json.load(response)
         answer=' '.join(c['text'] for item in data.get('output',[]) if item.get('type')=='message' for c in item.get('content',[]) if c.get('type')=='output_text')
-        return {'status':'ok' if answer else 'empty','answer':answer,'actions_executed':False}
+        return {'status':'ok' if answer else 'empty','answer':answer,'actions_executed':False,'response_status':data.get('status'),'incomplete_reason':(data.get('incomplete_details') or {}).get('reason'),'output_tokens':(data.get('usage') or {}).get('output_tokens')}
     except urllib.error.HTTPError as exc:
         return {'status':'api_error','http_status':exc.code,'actions_executed':False}
     except Exception as exc:return {'status':'error','error':type(exc).__name__}
