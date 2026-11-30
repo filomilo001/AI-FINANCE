@@ -16,4 +16,8 @@ jobs:
           with urllib.request.urlopen(req,timeout=90) as response: result=json.load(response)
           assert result['status']=='validated' and result['duplicate_blocked'] and result['count_ok'] and result['paid_call'] is False and result['ready'] is False
           print(result)
+          req=urllib.request.Request('https://ai-finance-copilot-4ewz.onrender.com/budget/limits',data=b'{}',headers={'Authorization':'Bearer '+os.environ['TEAM_BUDGET_TOKEN'],'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=90) as response: result=json.load(response)
+          assert result['status']=='validated' and all(result[k] for k in ('disabled','team','copilot','global')) and result['paid_call'] is False
+          print(result)
           PY
