@@ -37,8 +37,8 @@ def run_team(report):
             # Local paid execution is not supported; mocked tests use explicit test mode.
             if os.getenv('AI_TEST_MODE')!='1': return {'status':'unsupported_runtime','agents':results}
         if os.getenv('SHARED_LEDGER_READY')=='1':
-            from postgres_budget import reserve
-            if not reserve('team','team:'+day+':'+role):
+            from remote_budget import reserve
+            if not reserve(role):
                 return {'status':'shared_budget_unavailable','agents':results}
         elif os.getenv('REQUIRE_SHARED_LEDGER')=='1':
             return {'status':'shared_budget_not_ready','agents':results}
