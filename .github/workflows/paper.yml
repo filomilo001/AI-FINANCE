@@ -23,6 +23,7 @@ jobs:
       - name: Run paper simulation
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_BUDGET_VERIFIED: ${{ vars.AI_BUDGET_VERIFIED }}
           AI_MODEL: ${{ vars.AI_MODEL }}
           ENABLE_AI_RESEARCH: ${{ vars.ENABLE_AI_RESEARCH }}
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
