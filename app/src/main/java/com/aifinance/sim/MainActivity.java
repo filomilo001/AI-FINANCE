@@ -84,15 +84,29 @@ public class MainActivity extends Activity {
  void checkCopilot(Button button,TextView status){button.setEnabled(false);status.setText("Connexion en cours…");new Thread(()->{String result;try{HttpURLConnection conn=(HttpURLConnection)new URL("https://ai-finance-copilot-4ewz.onrender.com/health").openConnection();conn.setConnectTimeout(60000);conn.setReadTimeout(60000);conn.setInstanceFollowRedirects(false);try{if(conn.getResponseCode()!=200)throw new IOException("HTTP "+conn.getResponseCode());ByteArrayOutputStream out=new ByteArrayOutputStream();try(InputStream in=conn.getInputStream()){byte[] buf=new byte[1024];int n;while((n=in.read(buf))!=-1){out.write(buf,0,n);if(out.size()>8192)throw new IOException("Response too large");}}JSONObject health=new JSONObject(out.toString("UTF-8"));if(!"ok".equals(health.optString("status")))throw new IOException("Invalid health");result="Serveur joignable • "+(health.optBoolean("copilot_enabled")?"IA annoncée active":"IA désactivée");}finally{conn.disconnect();}}catch(Exception e){result="Serveur non joignable. Réessaie dans une minute.";}final String message=result;runOnUiThread(()->{status.setText(message);button.setEnabled(true);});}).start();}
  void portfolio(JSONObject p,boolean graph){if(p==null)return;LinearLayout c=card(p.optString("asset")+" • "+tr(p.optString("strategy")));double equity=p.optDouble("equity");text(c,money(equity),25,INK,true);text(c,"Résultat : "+money(equity-1000),17,equity>=1000?GREEN:0xfffa7885,true);text(c,"Liquidités : "+money(p.optDouble("cash"))+"  •  Frais : "+money(p.optDouble("fees")),13,MUTED,false);text(c,"Action : "+tr(p.optString("action"))+"  •  Signal : "+tr(p.optString("pending")),14,INK,false);if(graph)for(int i=0;i<arr("history").length();i++){JSONObject h=arr("history").optJSONObject(i);if(h!=null&&h.optString("asset").equals(p.optString("asset"))&&h.optString("strategy").equals(p.optString("strategy")))c.addView(new EquityChart(this,h.optJSONArray("points")),new LinearLayout.LayoutParams(-1,dp(120)));}}
  void notifyAlerts(JSONObject report){
- JSONObject coordination=report.optJSONObject("coordination");if(coordination==null)return;
- JSONArray alerts=coordination.optJSONArray("alerts");if(alerts==null||alerts.length()==0)return;
  if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=android.content.pm.PackageManager.PERMISSION_GRANTED)return;
  android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);
- if(android.os.Build.VERSION.SDK_INT>=24&&!nm.areNotificationsEnabled())return;
- String signature=alerts.toString();android.content.SharedPreferences prefs=getSharedPreferences("alerts",0);if(signature.equals(prefs.getString("last","")))return;
- if(android.os.Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel("risk","Alertes simulation",android.app.NotificationManager.IMPORTANCE_DEFAULT));
- android.app.Notification.Builder b=android.os.Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,"risk"):new android.app.Notification.Builder(this);
- nm.notify(1,b.setSmallIcon(android.R.drawable.stat_notify_error).setContentTitle("AI Finance — alerte simulation").setContentText(alerts.optString(0)).setStyle(new android.app.Notification.BigTextStyle().bigText(signature)).setAutoCancel(true).build());prefs.edit().putString("last",signature).apply();
+ if(nm==null||!nm.areNotificationsEnabled())return;
+ JSONObject coordination=report.optJSONObject("coordination"),team=report.optJSONObject("ai_team");
+ JSONArray alerts=coordination==null?null:coordination.optJSONArray("alerts");
+ java.util.TreeSet<String> risks=new java.util.TreeSet<>();
+ if(alerts!=null)for(int i=0;i<alerts.length();i++)risks.add(alerts.optString(i));
+ publishAlert(nm,"risk",1,"Risque simulation",String.join("\n",risks));
+ publishAlert(nm,"data",2,"Données financières",report.isNull("market_error")?"":"Données de marché indisponibles. Vérifier le rapport.");
+ boolean agentError=false;JSONArray agents=team==null?null:team.optJSONArray("agents");
+ if(agents!=null)for(int i=0;i<agents.length();i++){JSONObject a=agents.optJSONObject(i);if(a!=null&&"error".equals(a.optString("status")))agentError=true;}
+ publishAlert(nm,"agents",3,"Équipe IA",agentError?"Une erreur figure dans la dernière analyse disponible.":"");
+ }
+ void publishAlert(android.app.NotificationManager nm,String channel,int id,String title,String message){
+ android.content.SharedPreferences prefs=getSharedPreferences("alerts",0);
+ if(message.isEmpty()){prefs.edit().remove(channel).apply();nm.cancel(id);return;}
+ if(message.equals(prefs.getString(channel,"")))return;
+ if(android.os.Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel(channel,title,android.app.NotificationManager.IMPORTANCE_DEFAULT));
+ android.content.Intent launch=new android.content.Intent(this,MainActivity.class);
+ android.app.PendingIntent pending=android.app.PendingIntent.getActivity(this,id,launch,android.app.PendingIntent.FLAG_UPDATE_CURRENT|android.app.PendingIntent.FLAG_IMMUTABLE);
+ android.app.Notification.Builder b=android.os.Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,channel):new android.app.Notification.Builder(this);
+ nm.notify(id,b.setSmallIcon(android.R.drawable.stat_notify_error).setContentTitle("AI Finance • "+title).setContentText(message).setStyle(new android.app.Notification.BigTextStyle().bigText(message)).setVisibility(android.app.Notification.VISIBILITY_PRIVATE).setContentIntent(pending).setAutoCancel(true).build());
+ prefs.edit().putString(channel,message).apply();
  }
 
  void load(){if(busy)return;busy=true;refresh.setEnabled(false);new Thread(()->{try{URL url=new URL("https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json?t="+System.currentTimeMillis());HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(15000);c.setUseCaches(false);c.setInstanceFollowRedirects(false);JSONObject report;try{if(c.getResponseCode()!=200)throw new IOException("HTTP "+c.getResponseCode());ByteArrayOutputStream out=new ByteArrayOutputStream();try(InputStream in=c.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){out.write(buf,0,n);if(out.size()>2000000)throw new IOException("Report too large");}}report=new JSONObject(out.toString("UTF-8"));}finally{c.disconnect();}if(report.getBoolean("real_trading")||!"simulation".equals(report.getString("mode")))throw new IOException("Mode inattendu");runOnUiThread(()->{data=report;error=report.isNull("market_error")?"":"Marché indisponible : données potentiellement anciennes";freshness.setText("Rapport UTC : "+report.optString("updated_at"));if(!page.equals("Copilot"))render();notifyAlerts(report);busy=false;refresh.setEnabled(true);});}catch(Exception e){runOnUiThread(()->{error="Actualisation impossible. Dernier rapport conservé.";freshness.setText(error);if(!page.equals("Copilot"))render();busy=false;refresh.setEnabled(true);});}}).start();}
