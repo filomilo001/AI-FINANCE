@@ -1,0 +1,32 @@
+name: Paper simulation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: paper-simulation
+  cancel-in-progress: false
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        run: cd server && python -m unittest -v
+      - name: Run paper simulation
+        run: python server/run.py
+      - name: Persist virtual state
+        run: |
+          git config user.name "AI Finance simulation"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f state/paper.db state/report.json
+          git diff --cached --quiet || git commit -m "Update virtual simulation state"
+          git pull --rebase origin main
+          git push origin HEAD:main
