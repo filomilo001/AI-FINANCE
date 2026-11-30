@@ -1,4 +1,5 @@
-import json,os,tempfile,datetime
+import json,os,tempfile,datetime,time
+from ohlc import fetch_ohlc
 from engine import quotes
 from store import record,snapshot,history
 from agents import review
@@ -21,11 +22,26 @@ def main():
     report['history']=history(path)
     report['equity_market']=equity_quotes()
     previous={}
+    old_report={}
     try:
         with open('state/report.json',encoding='utf-8') as f:
-            previous=json.load(f).get('ai_team',{})
+            old_report=json.load(f)
+            previous=old_report.get('ai_team',{})
         if not isinstance(previous,dict):previous={}
     except (OSError,ValueError,AttributeError):pass
+    report['ohlc']={}
+    for asset in ('bitcoin','ethereum'):
+        old=(old_report.get('ohlc') or {}).get(asset) or {}
+        now_epoch=int(time.time())
+        if old.get('candles') and 0<=now_epoch-old.get('retrieved_at',0)<21600:
+            report['ohlc'][asset]=old
+        elif 0<=now_epoch-old.get('last_attempt_at',0)<3600:
+            report['ohlc'][asset]=old
+        else:
+            try:
+                report['ohlc'][asset]=dict(fetch_ohlc(asset),status='ok',last_attempt_at=now_epoch)
+            except Exception as exc:
+                report['ohlc'][asset]=dict(old,status='stale' if old.get('candles') else 'unavailable',last_attempt_at=now_epoch,error=type(exc).__name__)
     eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour==18 or os.getenv('MANUAL_AI_TEST')=='true')
     if eligible:
         current=run_team(report)
