@@ -15,7 +15,8 @@ jobs:
           import os, urllib.request, urllib.parse, urllib.error
           key=os.environ.get('OPENAI_API_KEY')
           model=os.environ.get('AI_MODEL')
-          if not key or not model: raise SystemExit('Missing API secret or model variable')
+          if not key: raise SystemExit('Missing repository secret OPENAI_API_KEY')
+          if not model: raise SystemExit('Missing repository variable AI_MODEL')
           req=urllib.request.Request('https://api.openai.com/v1/models/'+urllib.parse.quote(model,safe=''),headers={'Authorization':'Bearer '+key})
           try:
               with urllib.request.urlopen(req,timeout=20) as r:
