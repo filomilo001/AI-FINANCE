@@ -28,7 +28,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
       - name: Run paper simulation
         env:
-          DATABASE_URL: ${{ secrets.AI_BUDGET_DATABASE_URL }}
+          TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
           SHARED_LEDGER_READY: ${{ vars.SHARED_LEDGER_READY }}
           REQUIRE_SHARED_LEDGER: '1'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
