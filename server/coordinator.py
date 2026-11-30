@@ -10,6 +10,15 @@ def coordinate(report):
         elif risk['drawdown']>=.15:
             alerts.append(p['asset']+'/'+p['strategy']+': drawdown warning')
     team=report.get('ai_team',{})
-    return {'mode':'simulation','portfolio_count':len(portfolios),'alerts':alerts,
+    roles=('analyst','critic','risk_research','experimenter')
+    available={a.get('role'):a for a in team.get('agents',[]) if isinstance(a,dict) and a.get('status')=='ok' and a.get('analysis')}
+    missing=[role for role in roles if role not in available]
+    actions=[]
+    if alerts:actions.append('Examiner les alertes de risque avant toute modification.')
+    if missing:actions.append('Compléter les analyses manquantes dans les limites du quota.')
+    if team.get('historical'):actions.append('Vérifier la fraîcheur des analyses avant de les exploiter.')
+    actions.append('Comparer les stratégies nettes de frais sur une période indépendante.')
+    director={'type':'rule_based','available_roles':[r for r in roles if r in available],'missing_roles':missing,'analysis_at':team.get('analysis_at'),'historical':bool(team.get('historical')),'priorities':actions,'approval_required':True,'extra_ai_calls':0}
+    return {'director':director,'mode':'simulation','portfolio_count':len(portfolios),'alerts':alerts,
             'ai_status':team.get('status','unknown'),'automatic_strategy_promotion':False,
             'real_execution_allowed':False,'review_required':bool(alerts)}
