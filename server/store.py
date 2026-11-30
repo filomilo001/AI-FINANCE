@@ -27,3 +27,18 @@ def snapshot(path):
     with sqlite3.connect(path) as db:
         initialize(db)
         return [dict(asset=a,strategy=s,**json.loads(v)) for a,s,v in db.execute('SELECT asset,strategy,state FROM portfolios ORDER BY asset,strategy')]
+
+def history(path):
+    with sqlite3.connect(path) as db:
+        initialize(db)
+        result=[]
+        for asset,strategy in db.execute('SELECT asset,strategy FROM portfolios'):
+            rows=db.execute('SELECT stamp,state FROM observations WHERE asset=? AND strategy=? ORDER BY stamp DESC LIMIT 168',(asset,strategy)).fetchall()
+            points=[dict(stamp=t,equity=json.loads(s)['equity']) for t,s in reversed(rows)]
+            daily={}
+            for p in points:
+                import datetime
+                day=datetime.datetime.fromtimestamp(p['stamp'],datetime.timezone.utc).date().isoformat()
+                daily[day]=p
+            result.append(dict(asset=asset,strategy=strategy,points=points,daily=daily))
+        return result
