@@ -1,6 +1,6 @@
 """Read-only Copilot core. No public endpoint or paid execution by default."""
 import json,os,urllib.request,urllib.error
-def respond(question,report,reserve):
+def respond(question,report,reserve,history=None):
     if not isinstance(question,str) or not question.strip() or len(question)>1000:
         return {'status':'invalid_question'}
     if os.getenv('ENABLE_COPILOT')!='1' or os.getenv('AI_BUDGET_VERIFIED')!='1':
@@ -9,7 +9,12 @@ def respond(question,report,reserve):
     model=os.getenv('AI_MODEL')
     if not key or model!='gpt-6-luna':return {'status':'not_configured'}
     evidence={k:report.get(k) for k in ('updated_at','market_error','portfolios','ai_team','scanner')}
-    payload=json.dumps({'question':question,'evidence':evidence},ensure_ascii=False,allow_nan=False)
+    context=[]
+    if isinstance(history,list):
+        for item in history[-6:]:
+            if isinstance(item,dict) and item.get('role') in ('user','assistant') and isinstance(item.get('text'),str):
+                context.append({'role':item['role'],'text':item['text'][:600]})
+    payload=json.dumps({'question':question,'conversation_context':context,'evidence':evidence},ensure_ascii=False,allow_nan=False)
     if len(payload.encode('utf-8'))>24000:return {'status':'input_limit'}
     # Caller must atomically reserve shared budget in durable storage before calling.
     # No deployed caller currently exists; fail closed if reservation fails.
