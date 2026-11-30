@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -34,6 +34,26 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if self.path=='/budget/validate':
+                import psycopg
+                with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=10) as conn:
+                    with conn.cursor() as cur:
+                        cur.execute('SELECT pg_advisory_xact_lock(7100526)')
+                        cur.execute('SELECT ready FROM ai_budget_config WHERE id=1')
+                        row=cur.fetchone()
+                        if not row or row[0]:return self.reply(409,{'status':'not_disabled'})
+                        cur.execute('SELECT count(*) FROM ai_budget_attempts')
+                        total=cur.fetchone()[0]
+                        cur.execute('CREATE TEMP TABLE budget_probe (LIKE ai_budget_attempts INCLUDING ALL) ON COMMIT DROP')
+                        cur.execute('INSERT INTO budget_probe SELECT * FROM ai_budget_attempts')
+                        key='probe:'+uuid.uuid4().hex
+                        cur.execute("INSERT INTO budget_probe VALUES (%s,CURRENT_DATE,'team')",(key,))
+                        cur.execute("INSERT INTO budget_probe VALUES (%s,CURRENT_DATE,'team') ON CONFLICT DO NOTHING",(key,))
+                        duplicate_blocked=cur.rowcount==0
+                        cur.execute('SELECT count(*) FROM budget_probe')
+                        count_ok=cur.fetchone()[0]==total+1
+                    conn.rollback()
+                return self.reply(200,{'status':'validated' if duplicate_blocked and count_ok else 'failed','reservations':total,'duplicate_blocked':duplicate_blocked,'count_ok':count_ok,'paid_call':False,'ready':False})
             if self.path=='/budget/migrate':
                 if os.getenv('SHARED_LEDGER_READY')=='1':return self.reply(409,{'status':'migration_locked'})
                 rows=payload.get('rows')
