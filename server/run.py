@@ -26,7 +26,7 @@ def main():
             previous=json.load(f).get('ai_team',{})
         if not isinstance(previous,dict):previous={}
     except (OSError,ValueError,AttributeError):pass
-    eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and datetime.datetime.now(datetime.timezone.utc).hour==18
+    eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour==18 or os.getenv('MANUAL_AI_TEST')=='true')
     if eligible:
         current=run_team(report)
         if current.get('agents'):
