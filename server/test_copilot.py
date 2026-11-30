@@ -19,3 +19,13 @@ class CopilotTests(unittest.TestCase):
                 result=respond('Bonjour',{},lambda:True)
                 self.assertEqual(result['answer'],'Bonjour')
                 self.assertFalse(result['actions_executed'])
+
+    def test_incomplete_response(self):
+        with patch.dict(os.environ,{'ENABLE_COPILOT':'1','AI_BUDGET_VERIFIED':'1','OPENAI_API_KEY':'fake','AI_MODEL':'gpt-6-luna'},clear=True):
+            with patch('copilot.urllib.request.urlopen') as call:
+                call.return_value.__enter__.return_value.read.return_value=json.dumps({'status':'incomplete','incomplete_details':{'reason':'max_output_tokens'},'usage':{'output_tokens':400},'output':[{'type':'reasoning'}]})
+                result=respond('Bonjour',{},lambda:True)
+                self.assertEqual(result['status'],'empty')
+                self.assertEqual(result['incomplete_reason'],'max_output_tokens')
+                self.assertEqual(result['output_tokens'],400)
+                self.assertFalse(result['actions_executed'])
