@@ -10,7 +10,7 @@ import java.net.*;
 import java.io.*;
 import java.util.Locale;
 public class MainActivity extends Activity {
- final int BG=0xff101923,INK=0xffedf4fa,GREEN=0xff44d9ad,MUTED=0xffaabac8,SURFACE=0xff1b2937;
+ final int BG=0xff0d1621,INK=0xfff1f5f9,GREEN=0xff44d9ad,MUTED=0xffb4c2d0,SURFACE=0xff192737;
  LinearLayout body,nav; ScrollView scroll; TextView freshness; Button refresh;
  android.speech.tts.TextToSpeech voice; boolean voiceReady=false; EditText command; TextView answer; String lastAnswer=""; String sessionToken=""; boolean chatBusy=false; final java.util.ArrayList<String[]> chatHistory=new java.util.ArrayList<>(); LinearLayout chatThread;
  JSONObject data; String page="Accueil"; boolean busy=false; String error="";
@@ -18,25 +18,25 @@ public class MainActivity extends Activity {
  final Runnable tick=new Runnable(){public void run(){load();handler.postDelayed(this,60000);}};
  int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}
  LinearLayout column(){LinearLayout l=new LinearLayout(this);l.setOrientation(1);return l;}
- TextView text(LinearLayout parent,String value,int size,int color,boolean bold){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);if(bold)t.setTypeface(null,Typeface.BOLD);t.setPadding(0,dp(4),0,dp(4));parent.addView(t);return t;}
- GradientDrawable bg(int color){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(14));return d;}
- LinearLayout card(String title){LinearLayout l=column();l.setBackground(bg(SURFACE));l.setPadding(dp(16),dp(12),dp(16),dp(12));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(12);body.addView(l,p);text(l,title,16,INK,true);return l;}
+ TextView text(LinearLayout parent,String value,int size,int color,boolean bold){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create(bold?"sans-serif-medium":"sans-serif",Typeface.NORMAL));t.setPadding(0,dp(4),0,dp(4));parent.addView(t);return t;}
+ GradientDrawable bg(int color){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(16));return d;}
+ LinearLayout card(String title){LinearLayout l=column();GradientDrawable surface=bg(SURFACE);surface.setStroke(dp(1),0xff293b4d);l.setBackground(surface);l.setPadding(dp(16),dp(12),dp(16),dp(12));LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(12);body.addView(l,p);text(l,title,16,INK,true);return l;}
  String money(double n){return Double.isFinite(n)?String.format(Locale.FRANCE,"%,.2f CHF",n):"—";}
  String tr(String s){switch(s){case "WAIT":return "Attente";case "BUY":return "Achat";case "SELL":return "Vente";case "benchmark":return "Référence";case "momentum":return "Tendance";case "contrarian":return "Contrarienne";case "disabled_or_market_unavailable":return "En attente ou données indisponibles";case "not_configured":return "API non configurée";case "insufficient_data":return "Historique insuffisant";case "completed":return "Analyses terminées";case "budget_not_verified":return "Budget non validé";case "partial":return "Résultat partiel";default:return s;}}
  JSONArray arr(String k){JSONArray a=data==null?null:data.optJSONArray(k);return a==null?new JSONArray():a;}
  public void onCreate(Bundle b){setTheme(android.R.style.Theme_Material_NoActionBar);super.onCreate(b);restoreChat();voice=new android.speech.tts.TextToSpeech(this,s->{voiceReady=s==android.speech.tts.TextToSpeech.SUCCESS;if(voiceReady)voice.setLanguage(Locale.FRANCE);});getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);getWindow().getDecorView().setSystemUiVisibility(0);
  LinearLayout root=column();root.setBackgroundColor(BG);root.setPadding(dp(12),dp(12),dp(12),dp(8));setContentView(root);
- text(root,"AI FINANCE PRO",25,INK,true);text(root,"SIMULATION  •  0 CHF investi réellement",13,GREEN,true);
+ text(root,"AI Finance Pro",26,INK,true);text(root,"SIMULATION  •  Aucun ordre réel",12,GREEN,true);
  freshness=text(root,"Chargement du rapport…",12,MUTED,false);
  refresh=new Button(this);refresh.setText("Actualiser");root.addView(refresh);refresh.setOnClickListener(v->load());
  scroll=new ScrollView(this);body=column();body.setPadding(0,dp(12),0,0);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
  nav=new LinearLayout(this);nav.setOrientation(0);root.addView(nav,new LinearLayout.LayoutParams(-1,-2));
- for(String name:new String[]{"Accueil","Marchés","Capital","Copilot","Plus"}){Button btn=new Button(this);btn.setAllCaps(false);btn.setTextSize(11);btn.setPadding(0,dp(8),0,dp(8));btn.setMinWidth(0);btn.setMinimumWidth(0);btn.setText(name);nav.addView(btn,new LinearLayout.LayoutParams(0,-2,1));btn.setOnClickListener(v->{if(name.equals("Plus")){String[] options={"Explorer","Radar","Actualités","Calendrier","Agents IA","Risques","Laboratoire","Rapports","Academy","Réglages"};new android.app.AlertDialog.Builder(this).setTitle("Tous les outils").setItems(options,(d,i)->navigate(options[i])).show();}else navigate(name.equals("Capital")?"Portefeuilles":name);});}
+ for(String name:new String[]{"Accueil","Marchés","Capital","Copilot","Plus"}){Button btn=new Button(this);btn.setAllCaps(false);btn.setTextSize(12);btn.setMinimumHeight(dp(48));btn.setPadding(0,dp(8),0,dp(8));btn.setMinWidth(0);btn.setMinimumWidth(0);btn.setText(name);nav.addView(btn,new LinearLayout.LayoutParams(0,-2,1));btn.setOnClickListener(v->{if(name.equals("Plus")){String[] options={"Explorer","Radar","Actualités","Calendrier","Agents IA","Risques","Laboratoire","Rapports","Academy","Réglages"};new android.app.AlertDialog.Builder(this).setTitle("Tous les outils").setItems(options,(d,i)->navigate(options[i])).show();}else navigate(name.equals("Capital")?"Portefeuilles":name);});}
  render();load();}
  protected void onStart(){super.onStart();handler.postDelayed(tick,60000);}
  protected void onStop(){handler.removeCallbacks(tick);super.onStop();}
  void navigate(String target){page=target;render();scroll.scrollTo(0,0);}
- void render(){body.removeAllViews();for(int i=0;i<nav.getChildCount();i++){Button b=(Button)nav.getChildAt(i);boolean selected=page.contentEquals(b.getText())||(page.equals("Portefeuilles")&&b.getText().toString().equals("Capital"))||(b.getText().toString().equals("Plus")&&!java.util.Arrays.asList("Accueil","Marchés","Portefeuilles","Copilot").contains(page));b.setTextColor(selected?BG:INK);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selected?GREEN:SURFACE));}
+ void render(){body.removeAllViews();for(int i=0;i<nav.getChildCount();i++){Button b=(Button)nav.getChildAt(i);boolean selected=page.contentEquals(b.getText())||(page.equals("Portefeuilles")&&b.getText().toString().equals("Capital"))||(b.getText().toString().equals("Plus")&&!java.util.Arrays.asList("Accueil","Marchés","Portefeuilles","Copilot").contains(page));b.setTextColor(selected?BG:INK);b.setBackground(bg(selected?GREEN:SURFACE));}
  text(body,page,23,INK,true);
  if(!error.isEmpty())text(card("Connexion"),error,14,0xfffa7885,false);
  if(page.equals("Explorer")){globalSearch();explorer();return;}
