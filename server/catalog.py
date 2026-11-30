@@ -10,6 +10,10 @@ def catalog(category,refresh=False):
     if old and not refresh and time.time()-old['retrieved_at']<86400:return old
     key=os.getenv('TWELVE_DATA_API_KEY')
     if not key:return dict(old,status='cached_no_key') if old else {'status':'not_configured','instruments':[]}
+    from provider_quota import reserve
+    from provider_policy import PROVIDERS
+    if not reserve('twelve_data',PROVIDERS['twelve_data']['daily_limit']):
+        return dict(old,status='cached_quota_unavailable') if old else {'status':'quota_unavailable','instruments':[]}
     try:
         url='https://api.twelvedata.com/'+ENDPOINTS[category]+'?'+urllib.parse.urlencode({'apikey':key})
         with urllib.request.urlopen(url,timeout=30) as response:
