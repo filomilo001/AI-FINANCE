@@ -6,6 +6,8 @@ import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import org.json.*;
 public class CandleChart extends View {
+ boolean showEma20=true,showEma50=true,showRsi=true,showMacd=true;
+ public void setIndicator(String key,boolean enabled){switch(key){case "EMA20":showEma20=enabled;break;case "EMA50":showEma50=enabled;break;case "RSI":showRsi=enabled;break;case "MACD":showMacd=enabled;break;}invalidate();}
  int visible=60, offset=0, selected=-1; float lastX, drag; boolean moved; final ScaleGestureDetector scale;
  JSONArray trades=new JSONArray(); public void setTrades(JSONArray t){trades=t;invalidate();}
  final JSONObject data; final Paint p=new Paint(3);
@@ -15,27 +17,27 @@ public class CandleChart extends View {
  JSONArray a=data==null?null:data.optJSONArray("candles");if(a==null||a.length()<2){c.drawText("Historique indisponible",dp(8),dp(22),p);return;}
  int end=Math.max(1,a.length()-offset),start=Math.max(0,end-visible),n=end-start;double lo=Double.POSITIVE_INFINITY,hi=Double.NEGATIVE_INFINITY;
  for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);if(o==null)return;double l=o.optDouble("low"),h=o.optDouble("high");if(!Double.isFinite(l)||!Double.isFinite(h)||l<=0||h<l)return;lo=Math.min(lo,l);hi=Math.max(hi,h);}
- JSONArray averages=data.optJSONArray("indicators");if(averages!=null&&averages.length()>=end)for(int i=start;i<end;i++){JSONObject v=averages.optJSONObject(i);if(v==null||v.optLong("stamp")!=a.optJSONObject(i).optLong("stamp"))continue;for(String k:new String[]{"ema20","ema50"}){double m=v.optDouble(k);if(Double.isFinite(m)&&m>0){lo=Math.min(lo,m);hi=Math.max(hi,m);}}}
+ JSONArray averages=data.optJSONArray("indicators");if(averages!=null&&averages.length()>=end)for(int i=start;i<end;i++){JSONObject v=averages.optJSONObject(i);if(v==null||v.optLong("stamp")!=a.optJSONObject(i).optLong("stamp"))continue;for(String k:new String[]{"ema20","ema50"}){if(("ema20".equals(k)&&!showEma20)||("ema50".equals(k)&&!showEma50))continue;double m=v.optDouble(k);if(Double.isFinite(m)&&m>0){lo=Math.min(lo,m);hi=Math.max(hi,m);}}}
  if(hi<=lo){hi+=1;lo-=1;}float left=dp(8),right=getWidth()-dp(64),top=dp(16),bottom=getHeight()*0.52f;if(right<=left||bottom<=top)return;
  for(int i=0;i<5;i++){float y=top+(bottom-top)*i/4;p.setColor(0xff354451);c.drawLine(left,y,right,y,p);p.setColor(0xffaabac8);c.drawText(String.format(java.util.Locale.FRANCE,"%.2f",hi-(hi-lo)*i/4),right+dp(3),y+dp(4),p);}
  float step=(right-left)/n;for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);double open=o.optDouble("open"),close=o.optDouble("close"),high=o.optDouble("high"),low=o.optDouble("low");if(!Double.isFinite(open)||!Double.isFinite(close)||open<low||open>high||close<low||close>high)continue;float x=left+(i-start+.5f)*step;float y1=top+(bottom-top)*(float)((hi-open)/(hi-lo)),y2=top+(bottom-top)*(float)((hi-close)/(hi-lo));p.setColor(close>=open?0xff44d9ad:0xfffa7885);c.drawLine(x,top+(bottom-top)*(float)((hi-high)/(hi-lo)),x,top+(bottom-top)*(float)((hi-low)/(hi-lo)),p);c.drawRect(x-step*.3f,Math.min(y1,y2),x+step*.3f,Math.max(Math.min(y1,y2)+1,Math.max(y1,y2)),p);}
- if(averages!=null&&averages.length()>=end){boolean aligned=true;for(int i=start;i<end;i++){JSONObject v=averages.optJSONObject(i);if(v==null||v.optLong("stamp")!=a.optJSONObject(i).optLong("stamp"))aligned=false;}if(aligned){indicatorLine(c,averages,start,end,left,step,top,bottom,lo,hi,"ema20",0xfff2c45c);indicatorLine(c,averages,start,end,left,step,top,bottom,lo,hi,"ema50",0xff72a9ef);}}
+ if(averages!=null&&averages.length()>=end){boolean aligned=true;for(int i=start;i<end;i++){JSONObject v=averages.optJSONObject(i);if(v==null||v.optLong("stamp")!=a.optJSONObject(i).optLong("stamp"))aligned=false;}if(aligned){if(showEma20)indicatorLine(c,averages,start,end,left,step,top,bottom,lo,hi,"ema20",0xfff2c45c);if(showEma50)indicatorLine(c,averages,start,end,left,step,top,bottom,lo,hi,"ema50",0xff72a9ef);}}
  if(selected>=start&&selected<end){JSONObject o=a.optJSONObject(selected);float x=left+(selected-start+.5f)*step;p.setColor(0xffedf4fa);c.drawLine(x,top,x,bottom,p);p.setTextSize(dp(10));c.drawText("O "+fmt(o,"open")+" H "+fmt(o,"high")+" B "+fmt(o,"low")+" C "+fmt(o,"close"),left,dp(11),p);p.setTextSize(dp(12));}
  for(int j=0;j<trades.length();j++){JSONObject trade=trades.optJSONObject(j);if(trade==null)continue;long stamp=trade.optLong("stamp");double price=trade.optDouble("price");if(!Double.isFinite(price)||price<lo||price>hi)continue;for(int i=start;i<end;i++){long t=a.optJSONObject(i).optLong("stamp");long prev=i>0?a.optJSONObject(i-1).optLong("stamp"):t;if(stamp>prev&&stamp<=t){float x=left+(i-start+.5f)*step,y=top+(bottom-top)*(float)((hi-price)/(hi-lo));p.setColor("BUY".equals(trade.optString("action"))?0xff44d9ad:0xfffa7885);c.drawCircle(x,y,dp(4),p);break;}}}
  drawIndicators(c,start,end,left,right,bottom+dp(16));
- JSONArray ind=data.optJSONArray("indicators");JSONObject last=ind==null?null:ind.optJSONObject(ind.length()-1);p.setColor(0xffaabac8);if(last!=null){c.drawText("RSI 14 : "+fmt(last,"rsi")+"   MACD : "+fmt(last,"macd"),left,getHeight()-dp(23),p);c.drawText("Signal : "+fmt(last,"signal")+"   CHF",left,getHeight()-dp(7),p);}
+ JSONArray ind=data.optJSONArray("indicators");JSONObject last=ind==null?null:ind.optJSONObject(ind.length()-1);p.setColor(0xffaabac8);if(last!=null){c.drawText((showRsi?"RSI 14 : "+fmt(last,"rsi"):"")+(showMacd?"   MACD : "+fmt(last,"macd"):""),left,getHeight()-dp(23),p);if(showMacd)c.drawText("Signal : "+fmt(last,"signal")+"   CHF",left,getHeight()-dp(7),p);}
  }
  void drawIndicators(Canvas c,int start,int end,float left,float right,float top){
  JSONArray a=data.optJSONArray("indicators");if(a==null||a.length()<end)return;
  float bottom=getHeight()-dp(42),mid=(top+bottom)/2;if(bottom-top<dp(40))return;
- p.setTextSize(dp(10));p.setColor(0xffaabac8);c.drawText("RSI 14",left,top,p);c.drawText("MACD 12/26/9",left,mid,p);
+ p.setTextSize(dp(10));p.setColor(0xffaabac8);if(showRsi)c.drawText("RSI 14",left,top,p);if(showMacd)c.drawText("MACD 12/26/9",left,mid,p);
  float rt=top+dp(5),rb=mid-dp(5),mt=mid+dp(5),mb=bottom;
- p.setColor(0xff354451);for(int level:new int[]{30,70}){float y=rb-(rb-rt)*level/100f;c.drawLine(left,y,right,y,p);}
+ p.setColor(0xff354451);if(showRsi)for(int level:new int[]{30,70}){float y=rb-(rb-rt)*level/100f;c.drawLine(left,y,right,y,p);}
  double bound=0;for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);if(o==null)continue;for(String k:new String[]{"macd","signal","histogram"}){double v=o.optDouble(k);if(Double.isFinite(v))bound=Math.max(bound,Math.abs(v));}}
  if(bound==0)bound=1;float step=(right-left)/(end-start),zero=(mt+mb)/2;
- for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);if(o==null)continue;double v=o.optDouble("histogram");if(!Double.isFinite(v))continue;float x=left+(i-start+.5f)*step,y=zero-(float)(v/bound)*(mb-mt)/2;p.setColor(v>=0?0xff44d9ad:0xfffa7885);c.drawRect(x-step*.25f,Math.min(y,zero),x+step*.25f,Math.max(y,zero),p);}
- indicatorLine(c,a,start,end,left,step,rt,rb,0,100,"rsi",0xffb69af2);
- indicatorLine(c,a,start,end,left,step,mt,mb,-bound,bound,"macd",0xff72a9ef);
+ for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);if(o==null)continue;if(!showMacd)continue;double v=o.optDouble("histogram");if(!Double.isFinite(v))continue;float x=left+(i-start+.5f)*step,y=zero-(float)(v/bound)*(mb-mt)/2;p.setColor(v>=0?0xff44d9ad:0xfffa7885);c.drawRect(x-step*.25f,Math.min(y,zero),x+step*.25f,Math.max(y,zero),p);}
+ if(showRsi)indicatorLine(c,a,start,end,left,step,rt,rb,0,100,"rsi",0xffb69af2);
+ if(showMacd)indicatorLine(c,a,start,end,left,step,mt,mb,-bound,bound,"macd",0xff72a9ef);
  indicatorLine(c,a,start,end,left,step,mt,mb,-bound,bound,"signal",0xfff2c45c);
  }
  void indicatorLine(Canvas c,JSONArray a,int start,int end,float left,float step,float top,float bottom,double min,double max,String key,int color){Path path=new Path();boolean active=false;for(int i=start;i<end;i++){JSONObject o=a.optJSONObject(i);double v=o==null?Double.NaN:o.optDouble(key);if(!Double.isFinite(v)){active=false;continue;}float x=left+(i-start+.5f)*step,y=bottom-(bottom-top)*(float)((v-min)/(max-min));if(active)path.lineTo(x,y);else path.moveTo(x,y);active=true;}p.setColor(color);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(1.5f));c.drawPath(path,p);p.setStyle(Paint.Style.FILL);}
