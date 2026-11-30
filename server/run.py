@@ -1,6 +1,8 @@
 import json,os,tempfile,datetime,time
 from ohlc import fetch_ohlc
 from daily_summary import summarize
+from economic_calendar import calendar
+from news_sources import fetch_news
 from engine import quotes
 from store import record,snapshot,history
 from agents import review
@@ -56,6 +58,14 @@ def main():
         report['ai_team']=dict(previous or {'status':'disabled_or_market_unavailable','agents':[]})
     report['ai_team']['eligible_this_run']=eligible
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
+    events=[]
+    try:
+        with open('state/verified_events.json',encoding='utf-8') as source:
+            events=json.load(source)
+        if not isinstance(events,list):events=[]
+    except (OSError,ValueError):pass
+    report['economic_calendar']=calendar(events)
+    report['news']=fetch_news()
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
     executions=old_report.get('execution_history',[])
