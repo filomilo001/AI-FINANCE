@@ -13,6 +13,7 @@ from experiments import experiment
 from ai_team import run_team
 from team_memory import remember
 from team_metrics import metrics
+from audit import audit
 from market_sources import equity_quotes
 def main():
     os.makedirs('state',exist_ok=True)
@@ -73,6 +74,7 @@ def main():
     report['news']=fetch_news()
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
+    report['audit']=audit(old_report.get('audit',[]),report)
     executions=old_report.get('execution_history',[])
     report['execution_history']=(executions+[dict(report['execution'],updated_at=now,market_error=error)])[-200:]
     daily=old_report.get('daily_summaries',[])
