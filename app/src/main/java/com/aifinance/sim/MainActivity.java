@@ -3,19 +3,31 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.*;
 import org.json.*;
+import java.net.*;
+import java.io.*;
 import java.util.Locale;
 public class MainActivity extends Activity {
  TextView status; Button refresh;
- public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,64,32,32);setContentView(l);
- TextView h=new TextView(this);h.setText("AI FINANCE — Simulation");h.setTextSize(26);l.addView(h);
+ public void onCreate(Bundle b){super.onCreate(b);
+ ScrollView scroll=new ScrollView(this); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,64,32,32);scroll.addView(l);setContentView(scroll);
+ TextView h=new TextView(this);h.setText("AI FINANCE — Simulation autonome");h.setTextSize(26);l.addView(h);
+ refresh=new Button(this);refresh.setText("Actualiser le rapport");l.addView(refresh);refresh.setOnClickListener(v->load());
  status=new TextView(this);status.setTextSize(17);l.addView(status);
- refresh=new Button(this);refresh.setText("Actualiser les marchés");l.addView(refresh);refresh.setOnClickListener(v->load());
- Button real=new Button(this);real.setText("Mode réel — verrouillé");real.setEnabled(false);l.addView(real);
- status.setText("Capital initial : 1 000 CHF\nRéserve : 750 CHF\nAucun ordre réel.\nSource : CoinGecko. Actualisation à l'ouverture ou sur demande.");load();}
+ Button real=new Button(this);real.setText("Mode réel — verrouillé");real.setEnabled(false);l.addView(real);load();}
  void load(){refresh.setEnabled(false);new Thread(()->{try{
- JSONObject j=MarketEngine.prices(),p=j.getJSONObject("bitcoin");android.content.SharedPreferences prefs=getSharedPreferences("paper",0);
- JSONObject old=new JSONObject(prefs.getString("btc","{}"));JSONObject next=MarketEngine.step(old,p.getDouble("chf"),p.getLong("last_updated_at"));prefs.edit().putString("btc",next.toString()).apply();
- String s=String.format(Locale.FRANCE,"BTC : %.2f CHF\nETH : %.2f CHF\nCours du : %s\n\nPortefeuille BTC expérimental\nValeur : %.2f CHF\nLiquidités : %.2f CHF\nRésultat : %.2f CHF\nFrais cumulés : %.2f CHF\nDrawdown : %.2f %%\nDernière décision : %s\n\nRègle expérimentale : variation de 1 %% entre observations. Frais simulés 0,5 %% par ordre. Exécution indicative au cours agrégé, sans carnet d'ordres.\nPas de surveillance en arrière-plan.",p.getDouble("chf"),j.getJSONObject("ethereum").getDouble("chf"),new java.util.Date(p.getLong("last_updated_at")*1000),next.getDouble("equity"),next.getDouble("cash"),next.getDouble("equity")-1000,next.getDouble("fees"),next.getDouble("drawdown")*100,next.getString("action"));
- runOnUiThread(()->{status.setText(s);refresh.setEnabled(true);});
- }catch(Exception e){runOnUiThread(()->{status.setText("Données indisponibles : "+e.getMessage()+"\nAucune nouvelle opération. Registre conservé.");refresh.setEnabled(true);});}}).start();}
+ URL url=new URL("https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json?t="+System.currentTimeMillis());
+ HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(15000);c.setUseCaches(false);
+ JSONObject report;
+ try{if(c.getResponseCode()!=200)throw new IOException("Rapport serveur indisponible : HTTP "+c.getResponseCode());
+ ByteArrayOutputStream out=new ByteArrayOutputStream();try(InputStream in=c.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);}report=new JSONObject(out.toString("UTF-8"));}finally{c.disconnect();}
+ if(report.getBoolean("real_trading")||!report.getString("mode").equals("simulation"))throw new IOException("Mode inattendu");
+ StringBuilder s=new StringBuilder("SIMULATION UNIQUEMENT — 0 CHF réel\nRapport UTC : "+report.getString("updated_at")+"\nSource : CoinGecko / GitHub Actions\n");
+ if(!report.isNull("market_error"))s.append("ATTENTION : ").append(report.getString("market_error")).append("\nValeurs potentiellement anciennes.\n");
+ JSONArray a=report.getJSONArray("portfolios");
+ for(int i=0;i<a.length();i++){JSONObject p=a.getJSONObject(i);s.append(String.format(Locale.FRANCE,"\n%s — %s\nCapital : %.2f CHF | P&L : %+.2f CHF\nCash : %.2f CHF | Frais : %.2f CHF\nDrawdown : %.2f %%\nCours : %.2f CHF (%s)\nAction : %s | Signal : %s\n",p.getString("asset"),p.getString("strategy"),p.getDouble("equity"),p.getDouble("equity")-1000,p.getDouble("cash"),p.getDouble("fees"),100*p.getDouble("drawdown"),p.getDouble("price"),new java.util.Date(p.getLong("stamp")*1000),p.getString("action"),p.getString("pending")));}
+ JSONArray research=report.getJSONArray("research");s.append("\nLABORATOIRE DES RISQUES\n");
+ for(int i=0;i<research.length();i++){JSONObject p=research.getJSONObject(i),risk=p.getJSONObject("risk");s.append(p.getString("asset")).append(" / ").append(p.getString("strategy")).append(" : réserve ").append(risk.getBoolean("reserve_ok")?"OK":"ALERTE").append(" ; stress -100 % : ").append(risk.getJSONObject("stress_equity").getDouble("1")).append(" CHF\n");}
+ if(a.length()==0)s.append("\nAucun portefeuille initialisé.");
+ runOnUiThread(()->{status.setText(s.toString());refresh.setEnabled(true);});
+ }catch(Exception e){runOnUiThread(()->{status.setText("Aucun rapport vérifié disponible. "+e.getMessage());refresh.setEnabled(true);});}}).start();}
 }
