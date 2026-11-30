@@ -1,5 +1,8 @@
 package com.aifinance.sim;
 public final class Academy {
+ public static final String[] LEVELS={"Débutant","Intermédiaire","Avancé"};
+ public static final int[][] PATHS={{0,1,2,3,4,9,10},{5,6,8,11,12,13,14},{7,15}};
+ public static int levelOf(int lesson){for(int i=0;i<PATHS.length;i++)for(int id:PATHS[i])if(id==lesson)return i;return -1;}
  public static final String[][] LESSONS={
  {"Les bases de la finance","Une action représente une part d'une entreprise. Une obligation représente une dette. Un ETF est un fonds négocié en bourse. Le rendement peut être négatif.","Une action représente quoi ?","Une part d'entreprise","Une dette bancaire","Un taux de change","0","Une action représente une participation au capital."},
  {"Les marchés mondiaux","Les actions, ETF, devises, obligations et cryptomonnaies ont des risques, horaires et règles différents. Un indice mesure un ensemble d'actifs et ne s'achète pas directement.","Un indice est-il directement achetable ?","Oui","Non, il faut un instrument qui le réplique","Seulement le dimanche","1","Un indice est une mesure; un fonds peut chercher à le répliquer."},
