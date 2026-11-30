@@ -28,3 +28,13 @@ class IndicatorTests(unittest.TestCase):
         a=candles([100,101])
         a[1]['stamp']=a[0]['stamp']
         with self.assertRaises(ValueError):indicators(a)
+    def test_ema_warmup(self):
+        a=indicators(candles([100]*60))
+        self.assertIsNone(a[18]['ema20'])
+        self.assertEqual(a[19]['ema20'],100)
+        self.assertIsNone(a[48]['ema50'])
+        self.assertEqual(a[49]['ema50'],100)
+    def test_ema_linear(self):
+        a=indicators(candles(list(range(100,160))))
+        self.assertAlmostEqual(a[-1]['ema20'],149.5)
+        self.assertAlmostEqual(a[-1]['ema50'],134.5)
