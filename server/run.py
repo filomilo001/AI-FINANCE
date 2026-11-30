@@ -4,6 +4,7 @@ from store import record,snapshot
 from agents import review
 from research import evaluate
 from ai_team import run_team
+from market_sources import equity_quotes
 def main():
     os.makedirs('state',exist_ok=True)
     path='state/paper.db'
@@ -13,6 +14,7 @@ def main():
     except Exception as e: error=str(e)
     portfolios=snapshot(path)
     report={'mode':'simulation','updated_at':now,'market_error':error,'portfolios':portfolios,'research':review(portfolios),'improvement':evaluate(portfolios),'real_trading':False}
+    report['equity_market']=equity_quotes()
     report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error else {'status':'disabled_or_market_unavailable','agents':[]}
     fd,tmp=tempfile.mkstemp(dir='state')
     with os.fdopen(fd,'w') as f: json.dump(report,f,indent=2,allow_nan=False)
