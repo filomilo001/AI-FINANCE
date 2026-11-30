@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -34,6 +34,28 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if self.path=='/budget/migrate':
+                if os.getenv('SHARED_LEDGER_READY')=='1':return self.reply(409,{'status':'migration_locked'})
+                rows=payload.get('rows')
+                if not isinstance(rows,list) or len(rows)>100:return self.reply(400,{'status':'invalid_rows'})
+                validated=[]
+                for row in rows:
+                    day=datetime.date.fromisoformat(row['day'])
+                    role=row['role']
+                    if role not in ('analyst','critic','risk_research','experimenter'):return self.reply(400,{'status':'invalid_role'})
+                    validated.append(('team:'+day.isoformat()+':'+role,day))
+                import psycopg,pathlib
+                with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=10) as conn:
+                    with conn.cursor() as cur:
+                        cur.execute('SELECT pg_advisory_xact_lock(7100526)')
+                        cur.execute(pathlib.Path('server/budget_schema.sql').read_text().replace('BEGIN;','').replace('COMMIT;',''))
+                        cur.execute('SELECT ready FROM ai_budget_config WHERE id=1')
+                        if cur.fetchone()[0]:return self.reply(409,{'status':'migration_locked'})
+                        for key,day in validated:
+                            cur.execute("INSERT INTO ai_budget_attempts(request_id,day,caller) VALUES (%s,%s,'team') ON CONFLICT DO NOTHING",(key,day))
+                        cur.execute('SELECT count(*) FROM ai_budget_attempts')
+                        total=cur.fetchone()[0]
+                return self.reply(200,{'status':'migrated_disabled','total':total,'paid_call':False})
             if self.path=='/budget/reserve':
                 role=payload.get('role')
                 if role not in ('analyst','critic','risk_research','experimenter'):return self.reply(400,{'status':'invalid_role'})
