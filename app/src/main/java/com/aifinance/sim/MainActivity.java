@@ -26,15 +26,17 @@ public class MainActivity extends Activity {
  JSONArray arr(String k){JSONArray a=data==null?null:data.optJSONArray(k);return a==null?new JSONArray():a;}
  public void onCreate(Bundle b){super.onCreate(b);voice=new android.speech.tts.TextToSpeech(this,s->{voiceReady=s==android.speech.tts.TextToSpeech.SUCCESS;if(voiceReady)voice.setLanguage(Locale.FRANCE);});getWindow().setStatusBarColor(INK);getWindow().setNavigationBarColor(0xffffffff);
  LinearLayout root=column();root.setBackgroundColor(BG);root.setPadding(dp(12),dp(12),dp(12),dp(8));setContentView(root);
- text(root,"AI FINANCE",25,INK,true);text(root,"SIMULATION  •  0 CHF investi réellement",13,GREEN,true);
+ text(root,"AI FINANCE PRO",25,INK,true);text(root,"SIMULATION  •  0 CHF investi réellement",13,GREEN,true);
  freshness=text(root,"Chargement du rapport…",12,MUTED,false);
  refresh=new Button(this);refresh.setText("Actualiser");root.addView(refresh);refresh.setOnClickListener(v->load());
- HorizontalScrollView tabs=new HorizontalScrollView(this);tabs.setHorizontalScrollBarEnabled(false);nav=new LinearLayout(this);tabs.addView(nav);root.addView(tabs);
- for(String name:new String[]{"Accueil","Marchés","Explorer","Portefeuilles","Agents IA","Copilot","Academy","Risques","Laboratoire","Rapports","Réglages"}){Button btn=new Button(this);btn.setAllCaps(false);btn.setText(name);nav.addView(btn);btn.setOnClickListener(v->{page=name;render();scroll.scrollTo(0,0);});}
- scroll=new ScrollView(this);body=column();body.setPadding(0,dp(12),0,0);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));render();load();}
+ scroll=new ScrollView(this);body=column();body.setPadding(0,dp(12),0,0);scroll.addView(body);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+ nav=new LinearLayout(this);nav.setOrientation(0);root.addView(nav,new LinearLayout.LayoutParams(-1,-2));
+ for(String name:new String[]{"Accueil","Marchés","Capital","Copilot","Plus"}){Button btn=new Button(this);btn.setAllCaps(false);btn.setTextSize(11);btn.setPadding(0,dp(8),0,dp(8));btn.setMinWidth(0);btn.setMinimumWidth(0);btn.setText(name);nav.addView(btn,new LinearLayout.LayoutParams(0,-2,1));btn.setOnClickListener(v->{if(name.equals("Plus")){String[] options={"Explorer","Agents IA","Risques","Laboratoire","Rapports","Academy","Réglages"};new android.app.AlertDialog.Builder(this).setTitle("Tous les outils").setItems(options,(d,i)->navigate(options[i])).show();}else navigate(name.equals("Capital")?"Portefeuilles":name);});}
+ render();load();}
  protected void onStart(){super.onStart();handler.postDelayed(tick,60000);}
  protected void onStop(){handler.removeCallbacks(tick);super.onStop();}
- void render(){body.removeAllViews();for(int i=0;i<nav.getChildCount();i++){Button b=(Button)nav.getChildAt(i);boolean selected=page.contentEquals(b.getText());b.setTextColor(selected?0xffffffff:INK);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selected?GREEN:0xffffffff));}
+ void navigate(String target){page=target;render();scroll.scrollTo(0,0);}
+ void render(){body.removeAllViews();for(int i=0;i<nav.getChildCount();i++){Button b=(Button)nav.getChildAt(i);boolean selected=page.contentEquals(b.getText())||(page.equals("Portefeuilles")&&b.getText().toString().equals("Capital"))||(b.getText().toString().equals("Plus")&&!java.util.Arrays.asList("Accueil","Marchés","Portefeuilles","Copilot").contains(page));b.setTextColor(selected?0xffffffff:INK);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selected?GREEN:0xffffffff));}
  text(body,page,23,INK,true);
  if(!error.isEmpty())text(card("Connexion"),error,14,0xffa33a27,false);
  if(page.equals("Explorer")){explorer();return;}
@@ -45,7 +47,7 @@ public class MainActivity extends Activity {
  if(page.equals("Réglages")){LinearLayout c=card("Sécurité");text(c,"Mode réel verrouillé. Aucun ordre réel possible.",16,INK,true);Button n=new Button(this);n.setText("Autoriser les alertes locales");c.addView(n);n.setOnClickListener(v->{if(android.os.Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},10);});return;}
  if(data==null){text(card("En attente"),"Aucun rapport serveur disponible.",16,MUTED,false);return;}
  JSONArray portfolios=arr("portfolios");
- if(page.equals("Accueil")){LinearLayout c=card("Capital initial par stratégie");text(c,"1 000 CHF",32,INK,true);text(c,"750 CHF de réserve • "+portfolios.length()+" portefeuilles indépendants",14,MUTED,false);
+ if(page.equals("Accueil")){LinearLayout shortcuts=card("Accès rapide");for(String destination:new String[]{"Explorer","Academy","Agents IA","Risques"}){Button shortcut=new Button(this);shortcut.setAllCaps(false);shortcut.setText(destination);shortcuts.addView(shortcut);shortcut.setOnClickListener(v->navigate(destination));}LinearLayout c=card("Capital initial par stratégie");text(c,"1 000 CHF",32,INK,true);text(c,"750 CHF de réserve • "+portfolios.length()+" portefeuilles indépendants",14,MUTED,false);
  JSONObject team=data.optJSONObject("ai_team");text(card("Équipe IA"),team==null?"En attente":tr(team.optString("status")),16,GREEN,true);
  for(int i=0;i<portfolios.length();i++)portfolio(portfolios.optJSONObject(i),false);return;}
  if(page.equals("Portefeuilles")){for(int i=0;i<portfolios.length();i++)portfolio(portfolios.optJSONObject(i),true);return;}
