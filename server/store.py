@@ -35,10 +35,15 @@ def history(path):
         for asset,strategy in db.execute('SELECT asset,strategy FROM portfolios'):
             rows=db.execute('SELECT stamp,state FROM observations WHERE asset=? AND strategy=? ORDER BY stamp DESC LIMIT 168',(asset,strategy)).fetchall()
             points=[dict(stamp=t,equity=json.loads(s)['equity']) for t,s in reversed(rows)]
+            trades=[]
+            for t,s in reversed(rows):
+                state=json.loads(s)
+                if state.get('action') in ('BUY','SELL'):
+                    trades.append(dict(stamp=t,price=state['price'],action=state['action'],strategy=strategy))
             daily={}
             for p in points:
                 import datetime
                 day=datetime.datetime.fromtimestamp(p['stamp'],datetime.timezone.utc).date().isoformat()
                 daily[day]=p
-            result.append(dict(asset=asset,strategy=strategy,points=points,daily=daily))
+            result.append(dict(asset=asset,strategy=strategy,points=points,daily=daily,trades=trades))
         return result
