@@ -2,6 +2,7 @@ import json,os,tempfile,datetime
 from engine import quotes
 from store import record,snapshot,history
 from agents import review
+from coordinator import coordinate
 from research import evaluate
 from ai_team import run_team
 from market_sources import equity_quotes
@@ -17,6 +18,7 @@ def main():
     report['history']=history(path)
     report['equity_market']=equity_quotes()
     report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error else {'status':'disabled_or_market_unavailable','agents':[]}
+    report['coordination']=coordinate(report)
     fd,tmp=tempfile.mkstemp(dir='state')
     with os.fdopen(fd,'w') as f: json.dump(report,f,indent=2,allow_nan=False)
     os.replace(tmp,'state/report.json')
