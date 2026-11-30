@@ -19,6 +19,7 @@ def main():
     except Exception as e: error=type(e).__name__
     portfolios=snapshot(path)
     report={'mode':'simulation','updated_at':now,'market_error':error,'portfolios':portfolios,'research':review(portfolios),'improvement':evaluate(portfolios),'real_trading':False}
+    report['execution']={'trigger':os.getenv('GITHUB_EVENT_NAME','local'),'run_id':os.getenv('GITHUB_RUN_ID'),'run_attempt':os.getenv('GITHUB_RUN_ATTEMPT')}
     report['experiments']=experiment(path)
     report['history']=history(path)
     report['equity_market']=equity_quotes()
@@ -57,6 +58,8 @@ def main():
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
+    executions=old_report.get('execution_history',[])
+    report['execution_history']=(executions+[dict(report['execution'],updated_at=now,market_error=error)])[-200:]
     daily=old_report.get('daily_summaries',[])
     today=summarize(report)
     report['daily_summaries']=([x for x in daily if x.get('date_utc')!=today['date_utc']]+[today])[-30:]
