@@ -23,6 +23,9 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self,status,payload):
         body=json.dumps(payload,ensure_ascii=False).encode()
         self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+    def do_GET(self):
+        if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
+        return self.reply(404,{'status':'not_found'})
     def do_POST(self):
         if self.path!='/copilot':return self.reply(404,{'status':'not_found'})
         token=os.getenv('COPILOT_ACCESS_TOKEN','')
@@ -39,4 +42,4 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,OSError,AttributeError):return self.reply(400,{'status':'invalid_or_unavailable'})
 if __name__=='__main__':
     # Bind locally; expose only through an authenticated HTTPS reverse proxy.
-    ThreadingHTTPServer(('127.0.0.1',int(os.getenv('PORT','8080'))),Handler).serve_forever()
+    ThreadingHTTPServer((os.getenv('BIND_HOST','127.0.0.1'),int(os.getenv('PORT','8080'))),Handler).serve_forever()
