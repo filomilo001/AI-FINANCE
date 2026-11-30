@@ -1,14 +1,12 @@
 """Private gateway; deployment and shared team budget migration required."""
 import os,json,hmac,uuid
-from shared_budget import reserve as reserve_shared
+from postgres_budget import reserve as reserve_shared
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from copilot import respond
 def reserve():
     # Disabled until all paid callers use the same authoritative ledger.
     if os.getenv('SHARED_LEDGER_READY')!='1':return False
-    path=os.getenv('COPILOT_LEDGER_PATH')
-    if not path:return False
-    return reserve_shared(path,'copilot',uuid.uuid4().hex)
+    return reserve_shared('copilot',uuid.uuid4().hex)
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def reply(self,status,payload):
