@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install shared budget client
+        run: pip install -r server/requirements-copilot.txt
       - name: Regression tests
         run: cd server && python -m unittest -v
       - name: Configure state commit identity
@@ -26,6 +28,9 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
       - name: Run paper simulation
         env:
+          DATABASE_URL: ${{ secrets.AI_BUDGET_DATABASE_URL }}
+          SHARED_LEDGER_READY: ${{ vars.SHARED_LEDGER_READY }}
+          REQUIRE_SHARED_LEDGER: '1'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_BUDGET_VERIFIED: ${{ vars.AI_BUDGET_VERIFIED }}
           AI_MODEL: ${{ vars.AI_MODEL }}
