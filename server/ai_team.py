@@ -1,4 +1,4 @@
-import os,json,urllib.request,sqlite3,datetime,subprocess
+import os,json,urllib.request,urllib.error,sqlite3,datetime,subprocess
 ROLES={
  'analyst':'Analyze observed market and portfolio performance. Distinguish evidence from speculation.',
  'critic':'Challenge strategy assumptions, identify missing data and execution biases.',
@@ -48,6 +48,15 @@ def run_team(report):
             with urllib.request.urlopen(req,timeout=45) as response: data=json.load(response)
             answer=' '.join(c['text'] for item in data.get('output',[]) if item.get('type')=='message' for c in item.get('content',[]) if c.get('type')=='output_text')
             results.append({'role':role,'status':'ok' if answer else 'empty','analysis':answer})
+        except urllib.error.HTTPError as exc:
+            code='unknown'
+            try:
+                err=json.loads(exc.read(16384)).get('error',{})
+                candidate=err.get('code') or err.get('type')
+                if candidate in ('insufficient_quota','invalid_api_key','model_not_found','unsupported_parameter','invalid_request_error','rate_limit_exceeded','permission_denied','billing_hard_limit_reached'):code=candidate
+            except Exception:pass
+            results.append({'role':role,'status':'error','error':'HTTPError','http_status':exc.code,'api_error_code':code})
+            if exc.code in (400,401,403,404,429):break
         except Exception as exc:
             results.append({'role':role,'status':'error','error':type(exc).__name__})
     return {'status':'completed' if len(results)==len(ROLES) and all(x['status']=='ok' for x in results) else 'partial','agents':results}
