@@ -1,5 +1,5 @@
 """Private gateway; deployment and shared team budget migration required."""
-import os,json,hmac,uuid,datetime
+import os,json,hmac,uuid,datetime,urllib.request
 from postgres_budget import reserve as reserve_shared
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from copilot import respond
@@ -112,7 +112,13 @@ class Handler(BaseHTTPRequestHandler):
                 day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
                 allowed=reserve_shared('team','team:'+day+':'+role)
                 return self.reply(200,{'reserved':allowed})
-            with open(os.getenv('COPILOT_REPORT_PATH','state/report.json'),encoding='utf-8') as f:report=json.load(f)
+            # Fetch current published simulation evidence rather than the deployment snapshot.
+            with urllib.request.urlopen('https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json',timeout=15) as source:
+                raw=source.read(512000+1)
+            if len(raw)>512000:return self.reply(503,{'status':'report_too_large'})
+            report=json.loads(raw)
+            if report.get('mode')!='simulation' or report.get('real_trading') is not False:
+                return self.reply(503,{'status':'invalid_report'})
             result=respond(payload.get('question'),report,reserve)
             return self.reply(200,result)
         except (ValueError,OSError,AttributeError):return self.reply(400,{'status':'invalid_or_unavailable'})
