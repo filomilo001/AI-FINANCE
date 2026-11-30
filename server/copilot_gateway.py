@@ -1,5 +1,6 @@
 """Private gateway; deployment and shared team budget migration required."""
-import os,json,hmac,sqlite3,datetime
+import os,json,hmac,uuid
+from shared_budget import reserve as reserve_shared
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from copilot import respond
 def reserve():
@@ -7,17 +8,7 @@ def reserve():
     if os.getenv('SHARED_LEDGER_READY')!='1':return False
     path=os.getenv('COPILOT_LEDGER_PATH')
     if not path:return False
-    try:
-        with sqlite3.connect(path,timeout=10,isolation_level=None) as db:
-            db.execute('BEGIN IMMEDIATE')
-            db.execute('CREATE TABLE IF NOT EXISTS paid_attempts(id INTEGER PRIMARY KEY, day TEXT, caller TEXT)')
-            day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-            total=db.execute('SELECT COUNT(*) FROM paid_attempts').fetchone()[0]
-            daily=db.execute("SELECT COUNT(*) FROM paid_attempts WHERE day=? AND caller='copilot'",(day,)).fetchone()[0]
-            if total>=100 or daily>=5:db.rollback();return False
-            db.execute("INSERT INTO paid_attempts(day,caller) VALUES (?,'copilot')",(day,))
-            db.commit();return True
-    except sqlite3.Error:return False
+    return reserve_shared(path,'copilot',uuid.uuid4().hex)
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def reply(self,status,payload):
@@ -27,10 +18,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path!='/copilot':return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/copilot','/auth-check'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
+        if self.path=='/auth-check':return self.reply(200,{'status':'authenticated','paid_call':False})
         try:
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
