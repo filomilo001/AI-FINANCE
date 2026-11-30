@@ -7,7 +7,7 @@ class BudgetTests(unittest.TestCase):
             self.assertEqual(run_team({})['status'],'budget_not_verified')
             call.assert_not_called()
     def test_wrong_model(self):
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'fake','AI_MODEL':'other','AI_BUDGET_VERIFIED':'1'},clear=True), patch('ai_team.urllib.request.urlopen') as call:
+        with patch.dict(os.environ,{'OPENAI_API_KEY':'fake','AI_MODEL':'other','AI_BUDGET_VERIFIED':'1','AI_TEST_MODE':'1'},clear=True), patch('ai_team.urllib.request.urlopen') as call:
             self.assertEqual(run_team({})['status'],'model_not_budgeted')
             call.assert_not_called()
     def test_attempts(self):
@@ -15,7 +15,7 @@ class BudgetTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             try:
                 os.chdir(d); os.mkdir('state')
-                with patch.dict(os.environ,{'OPENAI_API_KEY':'fake','AI_MODEL':'gpt-6-luna','AI_BUDGET_VERIFIED':'1'},clear=True), patch('ai_team.urllib.request.urlopen',side_effect=OSError('offline')) as call:
+                with patch.dict(os.environ,{'OPENAI_API_KEY':'fake','AI_MODEL':'gpt-6-luna','AI_BUDGET_VERIFIED':'1','AI_TEST_MODE':'1'},clear=True), patch('ai_team.urllib.request.urlopen',side_effect=OSError('offline')) as call:
                     run_team({});run_team({})
                     self.assertEqual(call.call_count,4)
                     with sqlite3.connect('state/paper.db') as db:
