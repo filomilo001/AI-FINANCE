@@ -1,0 +1,28 @@
+name: Migrate budget
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: paper-simulation
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Import historical reservations
+        env:
+          TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sqlite3,json,os,urllib.request
+          with sqlite3.connect('file:state/paper.db?mode=ro',uri=True) as db:
+              exists=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ai_attempts'").fetchone()
+              rows=[dict(day=d,role=r) for d,r in db.execute('SELECT day,role FROM ai_attempts')] if exists else []
+          req=urllib.request.Request('https://ai-finance-copilot-4ewz.onrender.com/budget/migrate',data=json.dumps({'rows':rows}).encode(),headers={'Authorization':'Bearer '+os.environ['TEAM_BUDGET_TOKEN'],'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=90) as response: result=json.load(response)
+          assert result['status']=='migrated_disabled' and result['total']>=len(rows) and result['paid_call'] is False
+          print('Historical reservations:',len(rows),'Central reservations:',result['total'])
+          PY
