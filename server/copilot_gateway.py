@@ -35,6 +35,7 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
             if self.path=='/catalog/search':
+                if os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')!='1':return self.reply(200,{'status':'display_not_authorized','items':[],'total':0})
                 from catalog_search import search
                 return self.reply(200,search(payload.get('query',''),payload.get('category','actions'),payload.get('country',''),payload.get('offset',0),payload.get('limit',30)))
             if self.path=='/budget/activate':
