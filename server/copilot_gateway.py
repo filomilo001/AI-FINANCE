@@ -16,10 +16,18 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check','/budget/reserve'):return self.reply(404,{'status':'not_found'})
-        token=os.getenv('TEAM_BUDGET_TOKEN' if self.path=='/budget/reserve' else 'COPILOT_ACCESS_TOKEN','')
+        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check'):return self.reply(404,{'status':'not_found'})
+        token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
+        if self.path=='/budget/check':
+            try:
+                import psycopg
+                with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as conn:
+                    with conn.cursor() as cur:
+                        cur.execute('SELECT 1')
+                        return self.reply(200,{'status':'authenticated','database_connected':cur.fetchone()[0]==1,'paid_call':False})
+            except Exception:return self.reply(503,{'status':'database_unavailable','paid_call':False})
         if self.path=='/auth-check':return self.reply(200,{'status':'authenticated','paid_call':False})
         try:
             length=int(self.headers.get('Content-Length','0'))
