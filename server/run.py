@@ -11,6 +11,7 @@ from scanner import scan
 from research import evaluate
 from experiments import experiment
 from ai_team import run_team
+from team_memory import remember
 from market_sources import equity_quotes
 def main():
     os.makedirs('state',exist_ok=True)
@@ -47,6 +48,7 @@ def main():
             except Exception as exc:
                 report['ohlc'][asset]=dict(old,status='stale' if old.get('candles') else 'unavailable',last_attempt_at=now_epoch,error=type(exc).__name__)
     eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour==18 or os.getenv('MANUAL_AI_TEST')=='true')
+    report['team_memory']=old_report.get('team_memory',[])
     if eligible:
         current=run_team(report)
         if current.get('agents'):
@@ -58,6 +60,7 @@ def main():
         report['ai_team']=dict(previous or {'status':'disabled_or_market_unavailable','agents':[]})
     report['ai_team']['eligible_this_run']=eligible
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
+    report['team_memory']=remember(report['team_memory'],report['ai_team'])
     events=[]
     try:
         with open('state/verified_events.json',encoding='utf-8') as source:
