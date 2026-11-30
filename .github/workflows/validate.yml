@@ -1,0 +1,25 @@
+name: Validate AI Finance
+on:
+  push:
+    paths:
+      - 'server/**'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python modules
+        run: python -m compileall -q server
+      - name: Run regression tests without API calls
+        run: cd server && python -m unittest discover -v
+      - name: Verify real mode is disabled
+        run: |
+          cd server
+          python -c "from coordinator import coordinate; assert coordinate({})['real_execution_allowed'] is False"
