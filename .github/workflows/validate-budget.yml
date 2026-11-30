@@ -1,0 +1,19 @@
+name: Validate budget
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check central ledger without spending
+        env:
+          TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          req=urllib.request.Request('https://ai-finance-copilot-4ewz.onrender.com/budget/validate',data=b'{}',headers={'Authorization':'Bearer '+os.environ['TEAM_BUDGET_TOKEN'],'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=90) as response: result=json.load(response)
+          assert result['status']=='validated' and result['duplicate_blocked'] and result['count_ok'] and result['paid_call'] is False and result['ready'] is False
+          print(result)
+          PY
