@@ -21,6 +21,11 @@ jobs:
       - name: Regression tests
         run: cd server && python -m unittest -v
       - name: Run paper simulation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          ENABLE_AI_RESEARCH: ${{ vars.ENABLE_AI_RESEARCH }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: python server/run.py
       - name: Persist virtual state
         run: |
