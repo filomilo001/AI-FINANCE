@@ -20,6 +20,10 @@ jobs:
           python-version: '3.12'
       - name: Regression tests
         run: cd server && python -m unittest -v
+      - name: Configure state commit identity
+        run: |
+          git config user.name "AI Finance simulation"
+          git config user.email "actions@users.noreply.github.com"
       - name: Run paper simulation
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
