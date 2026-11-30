@@ -27,6 +27,14 @@ public class MainActivity extends Activity {
  for(int i=0;i<a.length();i++){JSONObject p=a.getJSONObject(i);s.append(String.format(Locale.FRANCE,"\n%s — %s\nCapital : %.2f CHF | P&L : %+.2f CHF\nCash : %.2f CHF | Frais : %.2f CHF\nDrawdown : %.2f %%\nCours : %.2f CHF (%s)\nAction : %s | Signal : %s\n",p.getString("asset"),p.getString("strategy"),p.getDouble("equity"),p.getDouble("equity")-1000,p.getDouble("cash"),p.getDouble("fees"),100*p.getDouble("drawdown"),p.getDouble("price"),new java.util.Date(p.getLong("stamp")*1000),p.getString("action"),p.getString("pending")));}
  JSONArray research=report.getJSONArray("research");s.append("\nLABORATOIRE DES RISQUES\n");
  for(int i=0;i<research.length();i++){JSONObject p=research.getJSONObject(i),risk=p.getJSONObject("risk");s.append(p.getString("asset")).append(" / ").append(p.getString("strategy")).append(" : réserve ").append(risk.getBoolean("reserve_ok")?"OK":"ALERTE").append(" ; stress -100 % : ").append(risk.getJSONObject("stress_equity").getDouble("1")).append(" CHF\n");}
+ JSONObject team=report.optJSONObject("ai_team");
+ s.append("\nAGENTS IA\n");
+ if(team!=null){s.append("Statut : ").append(team.optString("status")).append("\n");JSONArray agents=team.optJSONArray("agents");if(agents!=null)for(int i=0;i<agents.length();i++){JSONObject agent=agents.getJSONObject(i);s.append(agent.optString("role")).append(" : ").append(agent.optString("status")).append("\n").append(agent.optString("analysis")).append("\n");}}
+ JSONObject market=report.optJSONObject("equity_market");
+ s.append("\nACTIONS ET ETF — observation uniquement\n");
+ if(market!=null){s.append("Statut : ").append(market.optString("status")).append("\n");JSONObject quotes=market.optJSONObject("quotes");if(quotes!=null){java.util.Iterator<String> keys=quotes.keys();while(keys.hasNext()){String key=keys.next();JSONObject q=quotes.getJSONObject(key);s.append(q.optString("symbol")).append(" : ").append(q.optDouble("chf")).append(" CHF — ").append(new java.util.Date(q.optLong("last_updated_at")*1000)).append("\n");}}}
+ JSONArray improvements=report.optJSONArray("improvement");s.append("\nAMÉLIORATION CONTINUE\n");
+ if(improvements!=null)for(int i=0;i<improvements.length();i++){JSONObject p=improvements.getJSONObject(i);s.append(p.optString("asset")).append(" / ").append(p.optString("strategy")).append(" : ").append(p.optString("proposal")).append("\nAlertes : ").append(p.optJSONArray("warnings")).append("\n");}
  if(a.length()==0)s.append("\nAucun portefeuille initialisé.");
  runOnUiThread(()->{status.setText(s.toString());refresh.setEnabled(true);});
  }catch(Exception e){runOnUiThread(()->{status.setText("Aucun rapport vérifié disponible. "+e.getMessage());refresh.setEnabled(true);});}}).start();}
