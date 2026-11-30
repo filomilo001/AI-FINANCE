@@ -1,6 +1,11 @@
 name: Paper simulation
 on:
   workflow_dispatch:
+    inputs:
+      run_ai:
+        description: 'Run AI agents now (existing budget limits apply)'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 * * * *'
 permissions:
@@ -28,6 +33,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
       - name: Run paper simulation
         env:
+          MANUAL_AI_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ai }}
           TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
           SHARED_LEDGER_READY: ${{ vars.SHARED_LEDGER_READY }}
           REQUIRE_SHARED_LEDGER: '1'
