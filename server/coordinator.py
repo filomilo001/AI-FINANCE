@@ -19,6 +19,9 @@ def coordinate(report):
     if team.get('historical'):actions.append('Vérifier la fraîcheur des analyses avant de les exploiter.')
     actions.append('Comparer les stratégies nettes de frais sur une période indépendante.')
     collaboration={'mode':'shared_review','round_status':'incomplete' if missing else 'historical' if team.get('historical') else 'ready_for_review','briefs':[{'role':r,'analysis':str(available[r]['analysis'])[:4000]} for r in roles if r in available],'review_questions':['Les conclusions reposent-elles sur les mêmes observations datées ?','Les frais et les risques sont-ils pris en compte ?','Les résultats hors échantillon confirment-ils les hypothèses ?'],'consensus':'not_assessed','peer_review_completed':False,'approval_required':True,'extra_ai_calls':0}
+    reviewed_edges=[{'reviewer':r,'received_from':p} for r in roles if r in available for p in available[r].get('peer_roles_reviewed_input',[]) if p in available and p!=r]
+    collaboration['review_inputs']=reviewed_edges
+    collaboration['arbitration']={'status':'risk_hold' if alerts else 'insufficient_evidence' if missing or team.get('historical') else 'human_review_required','risk_veto':bool(alerts),'consensus_verified':False,'disagreements_verified':False,'automatic_changes_allowed':False,'reason':'Agent text and receipt of peer inputs do not establish agreement or validated performance.'}
     director={'type':'rule_based','available_roles':[r for r in roles if r in available],'missing_roles':missing,'analysis_at':team.get('analysis_at'),'historical':bool(team.get('historical')),'priorities':actions,'approval_required':True,'extra_ai_calls':0}
     return {'collaboration':collaboration,'director':director,'mode':'simulation','portfolio_count':len(portfolios),'alerts':alerts,
             'ai_status':team.get('status','unknown'),'automatic_strategy_promotion':False,
