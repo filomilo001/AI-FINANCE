@@ -12,6 +12,7 @@ from research import evaluate
 from experiments import experiment
 from ai_team import run_team
 from team_memory import remember
+from team_metrics import metrics
 from market_sources import equity_quotes
 def main():
     os.makedirs('state',exist_ok=True)
@@ -61,6 +62,7 @@ def main():
     report['ai_team']['eligible_this_run']=eligible
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
     report['team_memory']=remember(report['team_memory'],report['ai_team'])
+    report['team_metrics']=metrics(report['team_memory'])
     events=[]
     try:
         with open('state/verified_events.json',encoding='utf-8') as source:
