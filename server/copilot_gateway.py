@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -34,6 +34,9 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if self.path=='/catalog/search':
+                from catalog_search import search
+                return self.reply(200,search(payload.get('query',''),payload.get('category','actions'),payload.get('country',''),payload.get('offset',0),payload.get('limit',30)))
             if self.path=='/budget/activate':
                 if os.getenv('ALLOW_LEDGER_ACTIVATION')!='1':return self.reply(403,{'status':'activation_disabled'})
                 import psycopg
