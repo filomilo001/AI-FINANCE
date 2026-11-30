@@ -1,5 +1,5 @@
 """Read-only Copilot core. No public endpoint or paid execution by default."""
-import json,os,urllib.request
+import json,os,urllib.request,urllib.error
 def respond(question,report,reserve):
     if not isinstance(question,str) or not question.strip() or len(question)>1000:
         return {'status':'invalid_question'}
@@ -20,4 +20,6 @@ def respond(question,report,reserve):
         with urllib.request.urlopen(req,timeout=45) as response:data=json.load(response)
         answer=' '.join(c['text'] for item in data.get('output',[]) if item.get('type')=='message' for c in item.get('content',[]) if c.get('type')=='output_text')
         return {'status':'ok' if answer else 'empty','answer':answer,'actions_executed':False}
+    except urllib.error.HTTPError as exc:
+        return {'status':'api_error','http_status':exc.code,'actions_executed':False}
     except Exception as exc:return {'status':'error','error':type(exc).__name__}
