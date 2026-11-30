@@ -20,7 +20,24 @@ def main():
     report['experiments']=experiment(path)
     report['history']=history(path)
     report['equity_market']=equity_quotes()
-    report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and datetime.datetime.now(datetime.timezone.utc).hour==18 else {'status':'disabled_or_market_unavailable','agents':[]}
+    previous={}
+    try:
+        with open('state/report.json',encoding='utf-8') as f:
+            previous=json.load(f).get('ai_team',{})
+        if not isinstance(previous,dict):previous={}
+    except (OSError,ValueError,AttributeError):pass
+    eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and datetime.datetime.now(datetime.timezone.utc).hour==18
+    if eligible:
+        current=run_team(report)
+        if current.get('agents'):
+            current['analysis_at']=now
+            report['ai_team']=current
+        else:
+            report['ai_team']=dict(previous or current,latest_attempt_status=current.get('status'),latest_attempt_at=now)
+    else:
+        report['ai_team']=dict(previous or {'status':'disabled_or_market_unavailable','agents':[]})
+    report['ai_team']['eligible_this_run']=eligible
+    report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
     fd,tmp=tempfile.mkstemp(dir='state')
