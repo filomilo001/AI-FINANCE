@@ -1,0 +1,23 @@
+name: Check budget connection
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify private gateway and database
+        env:
+          TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          token=os.environ['TEAM_BUDGET_TOKEN']
+          assert len(token)>=32,'Missing or incomplete token'
+          req=urllib.request.Request('https://ai-finance-copilot-4ewz.onrender.com/budget/check',data=b'{}',headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=90) as r:
+              data=json.load(r)
+          assert data.get('database_connected') is True,'Database not connected'
+          assert data.get('paid_call') is False
+          print('Authentication and database connection verified')
+          PY
