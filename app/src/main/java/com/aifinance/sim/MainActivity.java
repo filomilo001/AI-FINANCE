@@ -9,13 +9,25 @@ import java.util.Locale;
 public class MainActivity extends Activity {
  TextView status; Button refresh; LinearLayout charts; final android.os.Handler handler=new android.os.Handler(android.os.Looper.getMainLooper()); final Runnable tick=new Runnable(){public void run(){if(refresh.isEnabled())load();handler.postDelayed(this,60000);}};
  public void onCreate(Bundle b){super.onCreate(b);
- ScrollView scroll=new ScrollView(this); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,64,32,32);scroll.addView(l);setContentView(scroll);
- TextView h=new TextView(this);h.setText("AI FINANCE — Simulation autonome");h.setTextSize(26);l.addView(h);
+ ScrollView scroll=new ScrollView(this); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,64,32,32);l.setBackgroundColor(0xfff1f5f9);scroll.addView(l);setContentView(scroll);
+ TextView h=new TextView(this);h.setText("AI FINANCE — Simulation autonome");h.setTextSize(26);h.setTextColor(0xff123b46);h.setTypeface(null,android.graphics.Typeface.BOLD);l.addView(h);
+ Button notifications=new Button(this);notifications.setText("Activer les alertes locales");l.addView(notifications);notifications.setOnClickListener(v->{if(android.os.Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},10);else Toast.makeText(this,"Alertes disponibles lorsque le tableau est actualisé",Toast.LENGTH_LONG).show();});
  refresh=new Button(this);refresh.setText("Actualiser le rapport");l.addView(refresh);refresh.setOnClickListener(v->load());
- charts=new LinearLayout(this);charts.setOrientation(1);l.addView(charts);status=new TextView(this);status.setTextSize(17);l.addView(status);
+ charts=new LinearLayout(this);charts.setOrientation(1);l.addView(charts);status=new TextView(this);status.setTextSize(17);status.setTextColor(0xff183340);status.setBackgroundColor(0xffffffff);status.setPadding(20,20,20,20);l.addView(status);
  Button real=new Button(this);real.setText("Mode réel — verrouillé");real.setEnabled(false);l.addView(real);load();}
  protected void onStart(){super.onStart();handler.postDelayed(tick,60000);}
  protected void onStop(){handler.removeCallbacks(tick);super.onStop();}
+ void notifyAlerts(JSONObject report){
+ JSONObject coordination=report.optJSONObject("coordination");if(coordination==null)return;
+ JSONArray alerts=coordination.optJSONArray("alerts");if(alerts==null||alerts.length()==0)return;
+ if(android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=android.content.pm.PackageManager.PERMISSION_GRANTED)return;
+ android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+ if(android.os.Build.VERSION.SDK_INT>=24&&!nm.areNotificationsEnabled())return;
+ String signature=alerts.toString();android.content.SharedPreferences prefs=getSharedPreferences("alerts",0);if(signature.equals(prefs.getString("last","")))return;
+ if(android.os.Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel("risk","Alertes simulation",android.app.NotificationManager.IMPORTANCE_DEFAULT));
+ android.app.Notification.Builder b=android.os.Build.VERSION.SDK_INT>=26?new android.app.Notification.Builder(this,"risk"):new android.app.Notification.Builder(this);
+ nm.notify(1,b.setSmallIcon(android.R.drawable.stat_notify_error).setContentTitle("AI Finance — alerte simulation").setContentText(alerts.optString(0)).setStyle(new android.app.Notification.BigTextStyle().bigText(signature)).setAutoCancel(true).build());prefs.edit().putString("last",signature).apply();
+ }
  void load(){refresh.setEnabled(false);new Thread(()->{try{
  URL url=new URL("https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json?t="+System.currentTimeMillis());
  HttpURLConnection c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(15000);c.setUseCaches(false);
@@ -39,6 +51,6 @@ public class MainActivity extends Activity {
  if(improvements!=null)for(int i=0;i<improvements.length();i++){JSONObject p=improvements.getJSONObject(i);s.append(p.optString("asset")).append(" / ").append(p.optString("strategy")).append(" : ").append(p.optString("proposal")).append("\nAlertes : ").append(p.optJSONArray("warnings")).append("\n");}
  if(a.length()==0)s.append("\nAucun portefeuille initialisé.");
  JSONArray hist=report.optJSONArray("history");
- runOnUiThread(()->{status.setText(s.toString());charts.removeAllViews();if(hist!=null)for(int i=0;i<hist.length();i++){JSONObject item=hist.optJSONObject(i);if(item==null)continue;TextView label=new TextView(this);label.setText(item.optString("asset")+" / "+item.optString("strategy"));charts.addView(label);charts.addView(new EquityChart(this,item.optJSONArray("points")),new LinearLayout.LayoutParams(-1,150));}refresh.setEnabled(true);});
+ runOnUiThread(()->{status.setText(s.toString());notifyAlerts(report);charts.removeAllViews();if(hist!=null)for(int i=0;i<hist.length();i++){JSONObject item=hist.optJSONObject(i);if(item==null)continue;TextView label=new TextView(this);label.setText(item.optString("asset")+" / "+item.optString("strategy"));charts.addView(label);charts.addView(new EquityChart(this,item.optJSONArray("points")),new LinearLayout.LayoutParams(-1,150));}refresh.setEnabled(true);});
  }catch(Exception e){runOnUiThread(()->{status.setText("Aucun rapport vérifié disponible. "+e.getMessage());refresh.setEnabled(true);});}}).start();}
 }
