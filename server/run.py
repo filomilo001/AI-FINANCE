@@ -1,6 +1,6 @@
 import json,os,tempfile,datetime
 from engine import quotes
-from store import record,snapshot
+from store import record,snapshot,history
 from agents import review
 from research import evaluate
 from ai_team import run_team
@@ -14,6 +14,7 @@ def main():
     except Exception as e: error=str(e)
     portfolios=snapshot(path)
     report={'mode':'simulation','updated_at':now,'market_error':error,'portfolios':portfolios,'research':review(portfolios),'improvement':evaluate(portfolios),'real_trading':False}
+    report['history']=history(path)
     report['equity_market']=equity_quotes()
     report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error else {'status':'disabled_or_market_unavailable','agents':[]}
     fd,tmp=tempfile.mkstemp(dir='state')
