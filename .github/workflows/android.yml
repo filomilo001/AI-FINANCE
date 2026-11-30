@@ -30,6 +30,8 @@ jobs:
           ls "$SDK/platforms" "$SDK/build-tools"
       - name: Offline Copilot tests
         run: python -m unittest discover -s server -p test_copilot.py -v
+      - name: Technical indicator tests
+        run: python -m unittest discover -s server -p test_indicators.py -v
       - run: gradle :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
