@@ -34,4 +34,5 @@ def indicators(candles):
     fast,slow=ema(closes,12),ema(closes,26)
     macd=[a-b if a is not None and b is not None else None for a,b in zip(fast,slow)]
     signal=[None]*min(25,len(closes))+ema([x for x in macd if x is not None],9)
-    return [dict(stamp=c['stamp'],rsi=rsi[i],macd=macd[i],signal=signal[i],histogram=macd[i]-signal[i] if signal[i] is not None else None) for i,c in enumerate(candles)]
+    ema20,ema50=ema(closes,20),ema(closes,50)
+    return [dict(ema20=ema20[i],ema50=ema50[i],stamp=c['stamp'],rsi=rsi[i],macd=macd[i],signal=signal[i],histogram=macd[i]-signal[i] if signal[i] is not None else None) for i,c in enumerate(candles)]
