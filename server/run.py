@@ -12,12 +12,12 @@ def main():
     now=datetime.datetime.now(datetime.timezone.utc).isoformat()
     error=None
     try: record(path,quotes())
-    except Exception as e: error=str(e)
+    except Exception as e: error=type(e).__name__
     portfolios=snapshot(path)
     report={'mode':'simulation','updated_at':now,'market_error':error,'portfolios':portfolios,'research':review(portfolios),'improvement':evaluate(portfolios),'real_trading':False}
     report['history']=history(path)
     report['equity_market']=equity_quotes()
-    report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error else {'status':'disabled_or_market_unavailable','agents':[]}
+    report['ai_team']=run_team(report) if os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and datetime.datetime.now(datetime.timezone.utc).hour==18 else {'status':'disabled_or_market_unavailable','agents':[]}
     report['coordination']=coordinate(report)
     fd,tmp=tempfile.mkstemp(dir='state')
     with os.fdopen(fd,'w') as f: json.dump(report,f,indent=2,allow_nan=False)
