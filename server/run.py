@@ -1,5 +1,6 @@
 import json,os,tempfile,datetime,time
 from ohlc import fetch_ohlc
+from daily_summary import summarize
 from engine import quotes
 from store import record,snapshot,history
 from agents import review
@@ -56,6 +57,9 @@ def main():
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
+    daily=old_report.get('daily_summaries',[])
+    today=summarize(report)
+    report['daily_summaries']=([x for x in daily if x.get('date_utc')!=today['date_utc']]+[today])[-30:]
     fd,tmp=tempfile.mkstemp(dir='state')
     with os.fdopen(fd,'w') as f: json.dump(report,f,indent=2,allow_nan=False)
     os.replace(tmp,'state/report.json')
