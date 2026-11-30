@@ -1,5 +1,6 @@
 """Private gateway; deployment and shared team budget migration required."""
-import os,json,hmac,uuid,datetime,urllib.request
+import os,json,hmac,uuid,datetime,urllib.request,threading
+SLOTS=threading.BoundedSemaphore(8)
 from postgres_budget import reserve as reserve_shared
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from copilot import respond
@@ -8,14 +9,21 @@ def reserve():
     if os.getenv('SHARED_LEDGER_READY')!='1':return False
     return reserve_shared('copilot',uuid.uuid4().hex)
 class Handler(BaseHTTPRequestHandler):
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(15)
     def log_message(self,*args):pass
     def reply(self,status,payload):
         body=json.dumps(payload,ensure_ascii=False).encode()
-        self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+        self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Connection','close');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
     def do_GET(self):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
+        if not SLOTS.acquire(blocking=False):return self.reply(503,{'status':'busy'})
+        try:self.handle_private_post()
+        finally:SLOTS.release()
+    def handle_private_post(self):
         if self.path not in ('/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
@@ -32,10 +40,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200,{'status':'ok','provider':'Twelve Data','key_configured':bool(os.getenv('TWELVE_DATA_API_KEY')),'display_authorized':os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')=='1','network_test_performed':False})
         if self.path=='/auth-check':return self.reply(200,{'status':'authenticated','paid_call':False})
         try:
+            if self.headers.get('Transfer-Encoding') or len(self.headers.get_all('Content-Length',[]))!=1:return self.reply(400,{'status':'invalid_framing'})
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if not isinstance(payload,dict):return self.reply(400,{'status':'invalid_payload'})
             if self.path=='/catalog/search':
                 if os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')!='1':return self.reply(200,{'status':'display_not_authorized','items':[],'total':0})
                 from catalog_search import search
