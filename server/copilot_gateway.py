@@ -1,5 +1,5 @@
 """Private gateway; deployment and shared team budget migration required."""
-import os,json,hmac,uuid
+import os,json,hmac,uuid,datetime
 from postgres_budget import reserve as reserve_shared
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from copilot import respond
@@ -16,8 +16,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/copilot','/auth-check'):return self.reply(404,{'status':'not_found'})
-        token=os.getenv('COPILOT_ACCESS_TOKEN','')
+        if self.path not in ('/copilot','/auth-check','/budget/reserve'):return self.reply(404,{'status':'not_found'})
+        token=os.getenv('TEAM_BUDGET_TOKEN' if self.path=='/budget/reserve' else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
         if self.path=='/auth-check':return self.reply(200,{'status':'authenticated','paid_call':False})
@@ -26,6 +26,12 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<length<=8192:return self.reply(413,{'status':'input_limit'})
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
+            if self.path=='/budget/reserve':
+                role=payload.get('role')
+                if role not in ('analyst','critic','risk_research','experimenter'):return self.reply(400,{'status':'invalid_role'})
+                day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+                allowed=reserve_shared('team','team:'+day+':'+role)
+                return self.reply(200,{'reserved':allowed})
             with open(os.getenv('COPILOT_REPORT_PATH','state/report.json'),encoding='utf-8') as f:report=json.load(f)
             result=respond(payload.get('question'),report,reserve)
             return self.reply(200,result)
