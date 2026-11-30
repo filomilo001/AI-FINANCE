@@ -1,0 +1,394 @@
+{
+  "mode": "simulation",
+  "updated_at": "2026-11-30T16:07:35.681642+00:00",
+  "market_error": null,
+  "portfolios": [
+    {
+      "asset": "bitcoin",
+      "strategy": "benchmark",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000,
+      "peak": 1000,
+      "drawdown": 0.0,
+      "price": 49629,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "BUY"
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "contrarian",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000,
+      "peak": 1000,
+      "drawdown": 0.0,
+      "price": 49629,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "WAIT"
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "momentum",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000,
+      "peak": 1000,
+      "drawdown": 0.0,
+      "price": 49629,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "WAIT"
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "benchmark",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000.0,
+      "peak": 1000.0,
+      "drawdown": 0.0,
+      "price": 1377.34,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "BUY"
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "contrarian",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000.0,
+      "peak": 1000.0,
+      "drawdown": 0.0,
+      "price": 1377.34,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "WAIT"
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "momentum",
+      "cash": 1000,
+      "qty": 0,
+      "fees": 0,
+      "equity": 1000.0,
+      "peak": 1000.0,
+      "drawdown": 0.0,
+      "price": 1377.34,
+      "stamp": 1796054852,
+      "action": "WAIT",
+      "pending": "WAIT"
+    }
+  ],
+  "research": [
+    {
+      "asset": "bitcoin",
+      "strategy": "benchmark",
+      "net_pnl": 0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "contrarian",
+      "net_pnl": 0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "momentum",
+      "net_pnl": 0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "benchmark",
+      "net_pnl": 0.0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000.0
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "contrarian",
+      "net_pnl": 0.0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000.0
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "momentum",
+      "net_pnl": 0.0,
+      "fees": 0,
+      "risk": {
+        "reserve_ok": true,
+        "loss_chf": 0,
+        "stress_equity": {
+          "0.1": 1000.0,
+          "0.25": 1000.0,
+          "0.5": 1000.0,
+          "1": 1000.0
+        },
+        "drawdown": 0.0,
+        "breach": false
+      },
+      "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
+    }
+  ],
+  "improvement": [
+    {
+      "asset": "bitcoin",
+      "strategy": "benchmark",
+      "net_pnl": 0,
+      "excess_vs_benchmark": 0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "contrarian",
+      "net_pnl": 0,
+      "excess_vs_benchmark": 0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "momentum",
+      "net_pnl": 0,
+      "excess_vs_benchmark": 0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "benchmark",
+      "net_pnl": 0.0,
+      "excess_vs_benchmark": 0.0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "contrarian",
+      "net_pnl": 0.0,
+      "excess_vs_benchmark": 0.0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "momentum",
+      "net_pnl": 0.0,
+      "excess_vs_benchmark": 0.0,
+      "warnings": [],
+      "proposal": "Continue collecting observations",
+      "promotion_allowed": false
+    }
+  ],
+  "real_trading": false,
+  "experiments": [
+    {
+      "asset": "bitcoin",
+      "status": "insufficient_data",
+      "observations": 1,
+      "required": 48
+    },
+    {
+      "asset": "ethereum",
+      "status": "insufficient_data",
+      "observations": 1,
+      "required": 48
+    }
+  ],
+  "history": [
+    {
+      "asset": "bitcoin",
+      "strategy": "benchmark",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      }
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "contrarian",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      }
+    },
+    {
+      "asset": "bitcoin",
+      "strategy": "momentum",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000
+        }
+      }
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "benchmark",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      }
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "contrarian",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      }
+    },
+    {
+      "asset": "ethereum",
+      "strategy": "momentum",
+      "points": [
+        {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      ],
+      "daily": {
+        "2026-11-30": {
+          "stamp": 1796054852,
+          "equity": 1000.0
+        }
+      }
+    }
+  ],
+  "equity_market": {
+    "status": "not_configured",
+    "quotes": {},
+    "errors": {}
+  },
+  "ai_team": {
+    "status": "disabled_or_market_unavailable",
+    "agents": []
+  },
+  "coordination": {
+    "mode": "simulation",
+    "portfolio_count": 6,
+    "alerts": [],
+    "ai_status": "disabled_or_market_unavailable",
+    "automatic_strategy_promotion": false,
+    "real_execution_allowed": false,
+    "review_required": false
+  }
+}
