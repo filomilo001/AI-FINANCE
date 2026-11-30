@@ -1,0 +1,25 @@
+name: Check AI API
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify model access without generating tokens
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.parse, urllib.error
+          key=os.environ.get('OPENAI_API_KEY')
+          model=os.environ.get('AI_MODEL')
+          if not key or not model: raise SystemExit('Missing API secret or model variable')
+          req=urllib.request.Request('https://api.openai.com/v1/models/'+urllib.parse.quote(model,safe=''),headers={'Authorization':'Bearer '+key})
+          try:
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  print('Model access verified:',r.status)
+          except urllib.error.HTTPError as e:
+              raise SystemExit('API check failed: HTTP '+str(e.code))
+          PY
