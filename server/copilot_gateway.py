@@ -16,7 +16,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/health':return self.reply(200,{'status':'ok','copilot_enabled':False if os.getenv('SHARED_LEDGER_READY')!='1' else os.getenv('ENABLE_COPILOT')=='1'})
         return self.reply(404,{'status':'not_found'})
     def do_POST(self):
-        if self.path not in ('/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -28,6 +28,8 @@ class Handler(BaseHTTPRequestHandler):
                         cur.execute('SELECT 1')
                         return self.reply(200,{'status':'authenticated','database_connected':cur.fetchone()[0]==1,'paid_call':False})
             except Exception:return self.reply(503,{'status':'database_unavailable','paid_call':False})
+        if self.path=='/catalog/status':
+            return self.reply(200,{'status':'ok','provider':'Twelve Data','key_configured':bool(os.getenv('TWELVE_DATA_API_KEY')),'display_authorized':os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')=='1','network_test_performed':False})
         if self.path=='/auth-check':return self.reply(200,{'status':'authenticated','paid_call':False})
         try:
             length=int(self.headers.get('Content-Length','0'))
