@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         try:self.handle_private_post()
         finally:SLOTS.release()
     def handle_private_post(self):
-        if self.path not in ('/missions/create','/missions/list','/missions/pending','/missions/finish','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
+        if self.path not in ('/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore') and self.path not in ('/missions/create','/missions/list','/missions/pending','/missions/finish','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') or self.path in ('/missions/pending','/missions/finish') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -51,6 +51,11 @@ class Handler(BaseHTTPRequestHandler):
                 try:return self.reply(200,handle(self.path.rsplit('/',1)[1],payload))
                 except (ValueError,TypeError,AttributeError):return self.reply(400,{'status':'invalid_mission'})
                 except Exception:return self.reply(503,{'status':'mission_storage_unavailable'})
+            if self.path in ('/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore'):
+                from private_settings import handle
+                try:return self.reply(200,handle(self.path.rsplit('/',1)[1],payload))
+                except (ValueError,TypeError,KeyError,AttributeError):return self.reply(400,{'status':'invalid_setting_or_revision'})
+                except Exception:return self.reply(503,{'status':'settings_storage_unavailable'})
             if self.path=='/catalog/search':
                 if os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')!='1':return self.reply(200,{'status':'display_not_authorized','items':[],'total':0})
                 from catalog_search import search
