@@ -158,6 +158,7 @@ class Handler(BaseHTTPRequestHandler):
                 day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
                 allowed=reserve_shared('team','team:'+day+':'+role)
                 return self.reply(200,{'reserved':allowed})
+            if self.path!='/copilot':return self.reply(404,{'status':'not_found'})
             # Fetch current published simulation evidence rather than the deployment snapshot.
             with urllib.request.urlopen('https://raw.githubusercontent.com/filomilo001/AI-FINANCE/main/state/report.json',timeout=15) as source:
                 raw=source.read(512000+1)
