@@ -105,6 +105,7 @@ public class MainActivity extends Activity {
  boolean agentError=false;JSONArray agents=team==null?null:team.optJSONArray("agents");
  if(agents!=null)for(int i=0;i<agents.length();i++){JSONObject a=agents.optJSONObject(i);if(a!=null&&"error".equals(a.optString("status")))agentError=true;}
  publishAlert(nm,"agents",3,"Équipe IA",agentError?"Une erreur figure dans la dernière analyse disponible.":"");
+ ReportWorker.publish(this,nm,"economy",4,"Calendrier économique",ReportWorker.economicMessage(report));
  }
  void publishAlert(android.app.NotificationManager nm,String channel,int id,String title,String message){
  android.content.SharedPreferences prefs=getSharedPreferences("alerts",0);
