@@ -1,4 +1,4 @@
-import os,json,math,urllib.request,urllib.parse
+import os,json,math,datetime,urllib.request,urllib.parse
 BASE='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
 SERIES={'inflation':('prc_hicp_manr',{'coicop':'CP00','unit':'RCH_A'}),'unemployment':('une_rt_m',{'sex':'T','age':'TOTAL','unit':'PC_ACT','s_adj':'SA'})}
 def fetch_eurostat():
@@ -20,4 +20,4 @@ def fetch_eurostat():
             if not rows:raise ValueError('Empty series')
             results[name]=sorted(rows,key=lambda x:x['period'],reverse=True)
         except Exception as exc:errors[name]=type(exc).__name__
-    return {'status':'ok' if not errors else 'partial' if results else 'unavailable','source':'Eurostat','geography':'EA20','observations':results,'errors':errors,'execution_allowed':False}
+    return {'status':'ok' if not errors else 'partial' if results else 'unavailable','source':'Eurostat','access_date':datetime.datetime.now(datetime.timezone.utc).date().isoformat(),'dataset_links':{name:'https://ec.europa.eu/eurostat/databrowser/view/'+spec[0]+'/default/table' for name,spec in SERIES.items()},'notice':'Subset extracted and reformatted by AI Finance; Eurostat is not responsible for these adaptations.','geography':'EA20','observations':results,'errors':errors,'execution_allowed':False}
