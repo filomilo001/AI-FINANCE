@@ -167,15 +167,18 @@ public class MainActivity extends Activity {
  String q=java.text.Normalizer.normalize(question.trim().toLowerCase(Locale.ROOT),java.text.Normalizer.Form.NFD).replaceAll("\\p{M}","").replaceAll("[.!?]+$","");
  String key;Object value;
  switch(q){
- case "active les alertes economiques":case "activer les alertes economiques":case "enable economic alerts":key="economic_alerts";value=true;break;
- case "desactive les alertes economiques":case "desactiver les alertes economiques":case "disable economic alerts":key="economic_alerts";value=false;break;
- case "priorite aux risques":case "focus on risk":key="research_focus";value="risk";break;
+ case "active les notifications economiques":case "je veux activer les alertes economiques":case "turn on economic alerts":case "فعل التنبيهات الاقتصادية":case "شعل التنبيهات الاقتصادية":case "active les alertes economiques":case "activer les alertes economiques":case "enable economic alerts":key="economic_alerts";value=true;break;
+ case "coupe les alertes economiques":case "je veux desactiver les alertes economiques":case "turn off economic alerts":case "وقف التنبيهات الاقتصادية":case "طفي التنبيهات الاقتصادية":case "desactive les alertes economiques":case "desactiver les alertes economiques":case "disable economic alerts":key="economic_alerts";value=false;break;
+ case "privilegie les risques":case "ركز على المخاطر":case "prioritize risk":case "priorite aux risques":case "focus on risk":key="research_focus";value="risk";break;
  case "priorite aux performances":key="research_focus";value="performance";break;
  case "priorite aux experiences":key="research_focus";value="experiments";break;
  case "recherche equilibree":key="research_focus";value="balanced";break;
- case "analyses en francais":key="analysis_language";value="fr";break;
- case "analyses en darija":key="analysis_language";value="ar-MA";break;
- case "analyses en anglais":key="analysis_language";value="en";break;
+ case "analyze in french":case "حلل بالفرنسية":case "analyses en francais":key="analysis_language";value="fr";break;
+ case "حلل بالدارجة":case "analyze in darija":case "analyses en darija":key="analysis_language";value="ar-MA";break;
+ case "analyze in english":case "حلل بالانجليزية":case "analyses en anglais":key="analysis_language";value="en";break;
+ case "surveille les cryptomonnaies":case "watch crypto":key="watch_categories";value=new JSONArray().put("crypto");break;
+ case "surveille les actions":case "watch stocks":key="watch_categories";value=new JSONArray().put("actions");break;
+ case "surveille tous les marches":case "watch all markets":key="watch_categories";value=new JSONArray().put("crypto").put("actions").put("etf").put("forex").put("indices").put("matieres");break;
  default:return false;
  }
  stopConversation();
