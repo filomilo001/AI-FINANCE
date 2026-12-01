@@ -1,7 +1,7 @@
 import os,json,urllib.request,xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from news_classifier import classify
-SOURCES={'fed':('Federal Reserve','https://www.federalreserve.gov/feeds/press_all.xml'),'ecb':('BCE','https://www.ecb.europa.eu/rss/press.html')}
+SOURCES={'fed':('Federal Reserve','https://www.federalreserve.gov/feeds/press_all.xml'),'ecb':('BCE','https://mid.ecb.europa.eu/rss/mid.xml')}
 def fetch_news():
     items=[];errors={};enabled=[]
     for key,(name,url) in SOURCES.items():
