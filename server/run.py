@@ -15,6 +15,7 @@ from team_memory import remember
 from team_metrics import metrics
 from audit import audit
 from market_sources import equity_quotes
+from macro_sources import collect as collect_macro
 def main():
     os.makedirs('state',exist_ok=True)
     path='state/paper.db'
@@ -36,6 +37,13 @@ def main():
             previous=old_report.get('ai_team',{})
         if not isinstance(previous,dict):previous={}
     except (OSError,ValueError,AttributeError):pass
+    old_macro=old_report.get('macro',{})
+    if not isinstance(old_macro,dict):old_macro={}
+    last_macro=old_macro.get('retrieved_at',0)
+    if isinstance(last_macro,(int,float)) and 0<=time.time()-last_macro<86400:
+        report['macro']=old_macro
+    else:
+        report['macro']=dict(collect_macro(),retrieved_at=int(time.time()))
     report['ohlc']={}
     for asset in ('bitcoin','ethereum'):
         old=(old_report.get('ohlc') or {}).get(asset) or {}
