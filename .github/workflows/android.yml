@@ -44,12 +44,17 @@ jobs:
             export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/aifinance.p12"
             trap 'rm -f "$ANDROID_KEYSTORE_PATH"' EXIT
             printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+            if ! keytool -list -storetype PKCS12 -keystore "$ANDROID_KEYSTORE_PATH" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias aifinance >/dev/null 2>&1; then
+              echo "Signing preflight failed: verify complete Base64, password and alias"; exit 1
+            fi
+            echo "PKCS12 store and alias verified"
           elif [ -n "$ANDROID_KEYSTORE_BASE64" ] || [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
             echo "Incomplete signing configuration"; exit 1
           else
-            echo "WARNING: temporary debug signature; not suitable for updates"
+            echo "Permanent signing secrets missing"; exit 1
           fi
-          gradle :app:assembleDebug
+          gradle --no-daemon :app:assembleDebug
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: AI-Finance-APK
