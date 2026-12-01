@@ -1,0 +1,60 @@
+name: Private functional tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:test-only@localhost:5432/test
+      ENABLE_PRIVATE_MEMORY: '1'
+      ENABLE_PRIVATE_MISSIONS: '1'
+      ENABLE_PRIVATE_SETTINGS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r server/requirements-copilot.txt
+      - name: Test private operations without AI
+        working-directory: server
+        run: |
+          python - <<'PY'
+          import uuid
+          from private_memory import handle as memory
+          from private_missions import handle as missions
+          from private_settings import handle as settings
+          mid=str(uuid.uuid4())
+          assert memory('save',dict(id=mid,instruction='test',confirmed=True))['status']=='saved'
+          assert memory('save',dict(id=mid,instruction='updated',confirmed=True))['status']=='saved'
+          assert memory('list',{})['items']==[dict(id=mid,instruction='updated')]
+          assert memory('delete',dict(id=mid,confirmed=True))['status']=='deleted'
+          assert not memory('list',{})['items']
+          task=dict(request_id=mid,role='analyst',instruction='test mission',confirmed=True)
+          assert missions('create',task)['status']=='queued'
+          assert missions('create',task)['id']==mid
+          assert missions('pending',dict(role='critic'))['mission'] is None
+          assert missions('pending',dict(role='analyst'))['mission']['id']==mid
+          assert missions('finish',dict(role='analyst',id=mid,result='test result',completed=True))['status']=='completed'
+          assert missions('list',{})['missions'][0]['result']=='test result'
+          before=settings('get',{})
+          p=settings('propose',dict(key='economic_alerts',value=False))['proposal']
+          after=settings('apply',dict(key='economic_alerts',value=False,revision=p['revision'],confirmed=True))
+          assert after['settings']['economic_alerts'] is False
+          restored=settings('restore',dict(target_revision=after['revision'],revision=after['revision'],confirmed=True))
+          assert restored['settings']==before['settings']
+          assert len(settings('history',{})['history'])==2
+          print('Memory, missions and settings functional checks passed; isolated database only')
+          PY
+      - name: Regression tests
+        run: cd server && python -m unittest -v
