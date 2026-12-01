@@ -42,10 +42,10 @@ def main():
     old_macro=old_report.get('macro',{})
     if not isinstance(old_macro,dict):old_macro={}
     last_macro=old_macro.get('retrieved_at',0)
-    if isinstance(last_macro,(int,float)) and 0<=time.time()-last_macro<(3600 if any(s.get('status') in ('partial','unavailable') for s in old_macro.get('sources',{}).values()) else 86400):
+    if old_macro.get('schema_version')==2 and isinstance(last_macro,(int,float)) and 0<=time.time()-last_macro<(3600 if any(s.get('status') in ('partial','unavailable') for s in old_macro.get('sources',{}).values()) else 86400):
         report['macro']=old_macro
     else:
-        report['macro']=dict(collect_macro(),retrieved_at=int(time.time()))
+        report['macro']=dict(collect_macro(),retrieved_at=int(time.time()),schema_version=2)
     report['ohlc']={}
     for asset in ('bitcoin','ethereum'):
         old=(old_report.get('ohlc') or {}).get(asset) or {}
