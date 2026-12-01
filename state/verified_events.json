@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Décision monétaire FOMC",
+    "scheduled_at": "2026-12-09T19:00:00+00:00",
+    "source": "Federal Reserve",
+    "country": "US",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+  },
+  {
+    "title": "Conférence de presse FOMC",
+    "scheduled_at": "2026-12-09T19:30:00+00:00",
+    "source": "Federal Reserve",
+    "country": "US",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+  },
+  {
+    "title": "Compte rendu FOMC",
+    "scheduled_at": "2026-12-30T19:00:00+00:00",
+    "source": "Federal Reserve",
+    "country": "US",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+  }
+]
