@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         try:self.handle_private_post()
         finally:SLOTS.release()
     def handle_private_post(self):
-        if self.path not in ('/memory/list','/memory/save','/memory/delete') and self.path not in ('/settings/team','/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore') and self.path not in ('/missions/create','/missions/list','/missions/pending','/missions/finish','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
+        if self.path != '/budget/private-check' and self.path not in ('/memory/list','/memory/save','/memory/delete') and self.path not in ('/settings/team','/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore') and self.path not in ('/missions/create','/missions/list','/missions/pending','/missions/finish','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
         token=os.getenv('TEAM_BUDGET_TOKEN' if self.path=='/settings/team' or self.path.startswith('/budget/') or self.path in ('/missions/pending','/missions/finish') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
@@ -61,6 +61,21 @@ class Handler(BaseHTTPRequestHandler):
                 try:return self.reply(200,handle(self.path.rsplit('/',1)[1],payload))
                 except (ValueError,TypeError,AttributeError):return self.reply(400,{'status':'invalid_memory'})
                 except Exception:return self.reply(503,{'status':'memory_unavailable'})
+            if self.path=='/budget/private-check':
+                try:
+                    import psycopg
+                    with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as conn:
+                        with conn.cursor() as cur:
+                            cur.execute('CREATE TEMP TABLE private_probe (id integer PRIMARY KEY, value text) ON COMMIT DROP')
+                            cur.execute("INSERT INTO private_probe VALUES (1,'probe')")
+                            cur.execute("UPDATE private_probe SET value='updated' WHERE id=1")
+                            cur.execute('SELECT value FROM private_probe WHERE id=1')
+                            updated=cur.fetchone()[0]=='updated'
+                            cur.execute('DELETE FROM private_probe WHERE id=1')
+                            deleted=cur.rowcount==1
+                        conn.rollback()
+                    return self.reply(200,{'status':'ok' if updated and deleted else 'failed','paid_call':False})
+                except Exception:return self.reply(503,{'status':'database_unavailable'})
             if self.path=='/catalog/search':
                 if os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')!='1':return self.reply(200,{'status':'display_not_authorized','items':[],'total':0})
                 from catalog_search import search
