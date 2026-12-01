@@ -49,7 +49,7 @@ def main():
                 report['ohlc'][asset]=dict(fetch_ohlc(asset),status='ok',last_attempt_at=now_epoch)
             except Exception as exc:
                 report['ohlc'][asset]=dict(old,status='stale' if old.get('candles') else 'unavailable',last_attempt_at=now_epoch,error=type(exc).__name__)
-    eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour==18 or os.getenv('MANUAL_AI_TEST')=='true')
+    eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour>=18 or os.getenv('MANUAL_AI_TEST')=='true')
     report['team_memory']=old_report.get('team_memory',[])
     if eligible:
         current=run_team(report)
