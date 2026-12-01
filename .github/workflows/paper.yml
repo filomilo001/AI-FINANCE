@@ -41,6 +41,7 @@ jobs:
           REQUIRE_SHARED_LEDGER: '1'
           BLS_REUSE_VERIFIED: '1'
           ECB_REUSE_VERIFIED: '1'
+          NEWS_FED_RIGHTS_VERIFIED: '1'
           EUROSTAT_REUSE_VERIFIED: '1'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_BUDGET_VERIFIED: ${{ vars.AI_BUDGET_VERIFIED }}
