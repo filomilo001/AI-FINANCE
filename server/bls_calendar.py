@@ -14,7 +14,8 @@ def parse(raw):
             key=next(k for k in fields if k.split(';')[0]=='DTSTART')
             value=fields[key]
             if value.endswith('Z'):stamp=datetime.strptime(value,'%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc)
-            elif key=='DTSTART;TZID=America/New_York':stamp=datetime.strptime(value,'%Y%m%dT%H%M%S').replace(tzinfo=ZoneInfo('America/New_York'))
+            elif key.split(';')[0]=='DTSTART' and any(x in key for x in ('TZID=America/New_York','TZID=US/Eastern','TZID=Eastern Standard Time')):stamp=datetime.strptime(value,'%Y%m%dT%H%M%S').replace(tzinfo=ZoneInfo('America/New_York'))
+            elif key=='DTSTART' and re.fullmatch(r'\d{8}T\d{6}',value):continue
             else:continue
             if fields.get('STATUS')=='CANCELLED' or 'RRULE' in fields:continue
             title=fields['SUMMARY']
