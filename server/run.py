@@ -2,6 +2,7 @@ import json,os,tempfile,datetime,time
 from ohlc import fetch_ohlc
 from daily_summary import summarize
 from economic_calendar import calendar
+from event_alerts import upcoming
 from bls_calendar import fetch as fetch_bls_calendar
 from news_sources import fetch_news
 from engine import quotes
@@ -70,6 +71,7 @@ def main():
     report['bls_calendar_cache']=cached
     report['economic_calendar']=calendar(events+cached.get('events',[]))
     report['news']=fetch_news()
+    report['event_alerts']=upcoming(report['economic_calendar'])
     eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour>=18 or os.getenv('MANUAL_AI_TEST')=='true')
     report['team_memory']=old_report.get('team_memory',[])
     if eligible:
