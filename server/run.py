@@ -2,6 +2,7 @@ import json,os,tempfile,datetime,time
 from ohlc import fetch_ohlc
 from daily_summary import summarize
 from economic_calendar import calendar
+from bls_calendar import fetch as fetch_bls_calendar
 from news_sources import fetch_news
 from engine import quotes
 from store import record,snapshot,history
@@ -78,7 +79,11 @@ def main():
             events=json.load(source)
         if not isinstance(events,list):events=[]
     except (OSError,ValueError):pass
-    report['economic_calendar']=calendar(events)
+    cached=old_report.get('bls_calendar_cache',{})
+    if not 0<=time.time()-cached.get('retrieved_at',0)<3600:
+        cached={'retrieved_at':int(time.time()),'events':fetch_bls_calendar()}
+    report['bls_calendar_cache']=cached
+    report['economic_calendar']=calendar(events+cached.get('events',[]))
     report['news']=fetch_news()
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
