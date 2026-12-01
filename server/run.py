@@ -58,6 +58,18 @@ def main():
                 report['ohlc'][asset]=dict(fetch_ohlc(asset),status='ok',last_attempt_at=now_epoch)
             except Exception as exc:
                 report['ohlc'][asset]=dict(old,status='stale' if old.get('candles') else 'unavailable',last_attempt_at=now_epoch,error=type(exc).__name__)
+    events=[]
+    try:
+        with open('state/verified_events.json',encoding='utf-8') as source:
+            events=json.load(source)
+        if not isinstance(events,list):events=[]
+    except (OSError,ValueError):pass
+    cached=old_report.get('bls_calendar_cache',{})
+    if not 0<=time.time()-cached.get('retrieved_at',0)<3600:
+        cached={'retrieved_at':int(time.time()),'events':fetch_bls_calendar()}
+    report['bls_calendar_cache']=cached
+    report['economic_calendar']=calendar(events+cached.get('events',[]))
+    report['news']=fetch_news()
     eligible=os.getenv('ENABLE_AI_RESEARCH')=='1' and not error and (datetime.datetime.now(datetime.timezone.utc).hour>=18 or os.getenv('MANUAL_AI_TEST')=='true')
     report['team_memory']=old_report.get('team_memory',[])
     if eligible:
@@ -73,18 +85,6 @@ def main():
     report['ai_team']['historical']=report['ai_team'].get('analysis_at')!=now
     report['team_memory']=remember(report['team_memory'],report['ai_team'])
     report['team_metrics']=metrics(report['team_memory'])
-    events=[]
-    try:
-        with open('state/verified_events.json',encoding='utf-8') as source:
-            events=json.load(source)
-        if not isinstance(events,list):events=[]
-    except (OSError,ValueError):pass
-    cached=old_report.get('bls_calendar_cache',{})
-    if not 0<=time.time()-cached.get('retrieved_at',0)<3600:
-        cached={'retrieved_at':int(time.time()),'events':fetch_bls_calendar()}
-    report['bls_calendar_cache']=cached
-    report['economic_calendar']=calendar(events+cached.get('events',[]))
-    report['news']=fetch_news()
     report['scanner']=scan(report)
     report['coordination']=coordinate(report)
     report['audit']=audit(old_report.get('audit',[]),report)
