@@ -35,10 +35,9 @@ jobs:
           with opener.open(req,timeout=60) as response:probe=json.load(response)
           assert probe.get('status')=='ok' and probe.get('paid_call') is False
           print('Private database write, update and delete probe passed')
-          PY
-
           assert all(probe.get('services',{}).get(k) is True for k in ('memory','missions','settings'))
           req=urllib.request.Request(base+'/settings/team',data=b'{}',headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
           with opener.open(req,timeout=60) as response:settings=json.load(response)
           assert settings.get('status')=='ok' and isinstance(settings.get('revision'),int)
           print('Private services enabled and team settings readable')
+          PY
