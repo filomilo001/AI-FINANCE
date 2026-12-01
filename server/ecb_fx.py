@@ -16,7 +16,7 @@ def parse_rates(raw):
             if not math.isfinite(rate) or rate<=0:raise ValueError('Invalid rate')
             rates[currency]=rate
         if 'CHF' not in rates:raise ValueError('Missing CHF')
-        return {'status':'ok','date':day.isoformat(),'source':'ECB','source_url':URL,'chf_per_unit':{k:rates['CHF']/v for k,v in rates.items()},'execution_allowed':False,'type':'daily_reference'}
+        return {'status':'ok','date':day.isoformat(),'source':'ECB statistics','source_url':URL,'eur_reference_rates':rates,'conversion_notice':'CHF cross rates calculated by AI Finance from ECB reference rates; informational only; not for transactions','chf_per_unit':{k:rates['CHF']/v for k,v in rates.items()},'execution_allowed':False,'type':'daily_reference'}
     raise ValueError('Missing rates')
 def fetch_rates():
     if os.getenv('ECB_REUSE_VERIFIED')!='1':return {'status':'reuse_not_verified','execution_allowed':False}
