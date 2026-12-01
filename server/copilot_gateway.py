@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:return self.reply(200,handle(self.path.rsplit('/',1)[1],payload))
                 except (ValueError,TypeError,AttributeError):return self.reply(400,{'status':'invalid_mission'})
                 except Exception:return self.reply(503,{'status':'mission_storage_unavailable'})
-            if self.path in ('/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore'):
+            if self.path in ('/settings/team','/settings/get','/settings/propose','/settings/apply','/settings/history','/settings/restore'):
                 from private_settings import handle
                 try:return self.reply(200,handle('get' if self.path=='/settings/team' else self.path.rsplit('/',1)[1],payload))
                 except (ValueError,TypeError,KeyError,AttributeError):return self.reply(400,{'status':'invalid_setting_or_revision'})
