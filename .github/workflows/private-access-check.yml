@@ -31,4 +31,8 @@ jobs:
           assert data.get('database_connected') is True
           assert data.get('paid_call') is False
           print('Private database connectivity confirmed; no paid call')
+          req=urllib.request.Request(base+'/budget/private-check',data=b'{}',headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+          with opener.open(req,timeout=60) as response:probe=json.load(response)
+          assert probe.get('status')=='ok' and probe.get('paid_call') is False
+          print('Private database write, update and delete probe passed')
           PY
