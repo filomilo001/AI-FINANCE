@@ -24,8 +24,8 @@ class Handler(BaseHTTPRequestHandler):
         try:self.handle_private_post()
         finally:SLOTS.release()
     def handle_private_post(self):
-        if self.path not in ('/missions/create','/missions/list','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
-        token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') else 'COPILOT_ACCESS_TOKEN','')
+        if self.path not in ('/missions/create','/missions/list','/missions/pending','/missions/finish','/catalog/status','/catalog/search','/copilot','/auth-check','/budget/reserve','/budget/check','/budget/migrate','/budget/validate','/budget/limits','/budget/activate'):return self.reply(404,{'status':'not_found'})
+        token=os.getenv('TEAM_BUDGET_TOKEN' if self.path.startswith('/budget/') or self.path in ('/missions/pending','/missions/finish') else 'COPILOT_ACCESS_TOKEN','')
         supplied=self.headers.get('Authorization','')
         if len(token)<32 or not hmac.compare_digest(supplied.encode(),('Bearer '+token).encode()):return self.reply(401,{'status':'unauthorized'})
         if self.path=='/budget/check':
@@ -46,7 +46,7 @@ class Handler(BaseHTTPRequestHandler):
             self.connection.settimeout(10)
             payload=json.loads(self.rfile.read(length))
             if not isinstance(payload,dict):return self.reply(400,{'status':'invalid_payload'})
-            if self.path in ('/missions/create','/missions/list'):
+            if self.path in ('/missions/create','/missions/list','/missions/pending','/missions/finish'):
                 from private_missions import handle
                 try:return self.reply(200,handle(self.path.rsplit('/',1)[1],payload))
                 except (ValueError,TypeError,AttributeError):return self.reply(400,{'status':'invalid_mission'})
