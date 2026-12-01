@@ -4,6 +4,7 @@ android {
  signingConfigs {
   permanent {
    if (signingPath) {
+    storeType 'PKCS12'
     storeFile file(signingPath)
     storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
     keyAlias 'aifinance'
