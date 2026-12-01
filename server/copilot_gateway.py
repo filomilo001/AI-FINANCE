@@ -74,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
                             cur.execute('DELETE FROM private_probe WHERE id=1')
                             deleted=cur.rowcount==1
                         conn.rollback()
-                    return self.reply(200,{'status':'ok' if updated and deleted else 'failed','paid_call':False})
+                    return self.reply(200,{'status':'ok' if updated and deleted else 'failed','paid_call':False,'services':{k:os.getenv('ENABLE_PRIVATE_'+k.upper())=='1' for k in ('memory','missions','settings')}})
                 except Exception:return self.reply(503,{'status':'database_unavailable'})
             if self.path=='/catalog/search':
                 if os.getenv('TWELVE_DATA_DISPLAY_RIGHTS_VERIFIED')!='1':return self.reply(200,{'status':'display_not_authorized','items':[],'total':0})
