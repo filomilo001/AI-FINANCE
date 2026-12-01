@@ -39,6 +39,7 @@ jobs:
           TEAM_BUDGET_TOKEN: ${{ secrets.TEAM_BUDGET_TOKEN }}
           SHARED_LEDGER_READY: ${{ vars.SHARED_LEDGER_READY }}
           REQUIRE_SHARED_LEDGER: '1'
+          BLS_REUSE_VERIFIED: '1'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_BUDGET_VERIFIED: ${{ vars.AI_BUDGET_VERIFIED }}
           AI_MODEL: ${{ vars.AI_MODEL }}
