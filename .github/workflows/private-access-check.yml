@@ -35,7 +35,9 @@ jobs:
           with opener.open(req,timeout=60) as response:probe=json.load(response)
           assert probe.get('status')=='ok' and probe.get('paid_call') is False
           print('Private database write, update and delete probe passed')
-          assert all(probe.get('services',{}).get(k) is True for k in ('memory','missions','settings'))
+          flags={k:probe.get('services',{}).get(k) is True for k in ('memory','missions','settings')}
+          print('Service activation:',flags,flush=True)
+          assert all(flags.values()), 'Inactive or missing service flags: '+str([k for k,v in flags.items() if not v])
           req=urllib.request.Request(base+'/settings/team',data=b'{}',headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
           with opener.open(req,timeout=60) as response:settings=json.load(response)
           assert settings.get('status')=='ok' and isinstance(settings.get('revision'),int)
