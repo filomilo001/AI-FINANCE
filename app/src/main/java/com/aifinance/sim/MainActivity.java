@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
  JSONArray alerts=coordination==null?null:coordination.optJSONArray("alerts");
  java.util.TreeSet<String> risks=new java.util.TreeSet<>();
  if(alerts!=null)for(int i=0;i<alerts.length();i++)risks.add(alerts.optString(i));
- publishAlert(nm,"risk",1,"Risque simulation",String.join("\n",risks));
+ publishAlert(nm,"risk",1,"Risque simulation",android.text.TextUtils.join("\n",risks));
  publishAlert(nm,"data",2,"Données financières",report.isNull("market_error")?"":"Données de marché indisponibles. Vérifier le rapport.");
  boolean agentError=false;JSONArray agents=team==null?null:team.optJSONArray("agents");
  if(agents!=null)for(int i=0;i<agents.length();i++){JSONObject a=agents.optJSONObject(i);if(a!=null&&"error".equals(a.optString("status")))agentError=true;}
