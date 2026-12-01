@@ -139,7 +139,7 @@ public class MainActivity extends Activity {
  chatBusy=true;
  try{JSONObject request=new JSONObject().put("key",key).put("value",value);
  missionRequest("settings/propose",request,reply->{chatBusy=false;JSONObject proposal=reply.optJSONObject("proposal");if(!"confirmation_required".equals(reply.optString("status"))||proposal==null){Toast.makeText(this,"Réglages indisponibles",Toast.LENGTH_LONG).show();return;}if(!page.equals("Copilot"))return;
- new android.app.AlertDialog.Builder(this).setTitle("Confirmer le réglage ?").setMessage(question+"\nAncienne valeur : "+proposal.optString("previous")+"\nNouvelle valeur : "+proposal.optString("value")).setNegativeButton("Annuler",null).setPositiveButton("Confirmer",(d,w)->{if(chatBusy)return;try{JSONObject update=new JSONObject().put("key",key).put("value",value).put("revision",proposal.getInt("revision")).put("confirmed",true);chatBusy=true;missionRequest("settings/apply",update,result->{chatBusy=false;Toast.makeText(this,"saved".equals(result.optString("status"))?"Réglage enregistré":"Modification non confirmée par le serveur",Toast.LENGTH_LONG).show();});}catch(JSONException e){chatBusy=false;}}).show();});
+ new android.app.AlertDialog.Builder(this).setTitle("Confirmer le réglage ?").setMessage(question+"\nAncienne valeur : "+proposal.optString("previous")+"\nNouvelle valeur : "+proposal.optString("value")).setNegativeButton("Annuler",null).setPositiveButton("Confirmer",(d,w)->{if(chatBusy)return;try{JSONObject update=new JSONObject().put("key",key).put("value",value).put("revision",proposal.getInt("revision")).put("confirmed",true);chatBusy=true;missionRequest("settings/apply",update,result->{chatBusy=false;if("saved".equals(result.optString("status"))){JSONObject settings=result.optJSONObject("settings");if(settings!=null&&settings.has("economic_alerts")){boolean enabled=settings.optBoolean("economic_alerts",true);getSharedPreferences("alerts",0).edit().putBoolean("economic_enabled",enabled).apply();if(!enabled){android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);if(nm!=null)nm.cancel(4);}}}Toast.makeText(this,"saved".equals(result.optString("status"))?"Réglage enregistré":"Modification non confirmée par le serveur",Toast.LENGTH_LONG).show();});}catch(JSONException e){chatBusy=false;}}).show();});
  }catch(JSONException e){chatBusy=false;}
  return true;
  }
@@ -159,7 +159,7 @@ public class MainActivity extends Activity {
  boolean agentError=false;JSONArray agents=team==null?null:team.optJSONArray("agents");
  if(agents!=null)for(int i=0;i<agents.length();i++){JSONObject a=agents.optJSONObject(i);if(a!=null&&"error".equals(a.optString("status")))agentError=true;}
  publishAlert(nm,"agents",3,"Équipe IA",agentError?"Une erreur figure dans la dernière analyse disponible.":"");
- ReportWorker.publish(this,nm,"economy",4,"Calendrier économique",ReportWorker.economicMessage(report));
+ ReportWorker.publish(this,nm,"economy",4,"Calendrier économique",ReportWorker.economicMessage(this,report));
  }
  void publishAlert(android.app.NotificationManager nm,String channel,int id,String title,String message){
  android.content.SharedPreferences prefs=getSharedPreferences("alerts",0);
