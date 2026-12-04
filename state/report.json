@@ -1,7 +1,7 @@
 {
   "mode": "simulation",
-  "updated_at": "2026-12-04T08:41:50.886686+00:00",
-  "market_error": null,
+  "updated_at": "2026-12-04T14:45:35.389780+00:00",
+  "market_error": "HTTPError",
   "portfolios": [
     {
       "asset": "bitcoin",
@@ -275,7 +275,7 @@
   "real_trading": false,
   "execution": {
     "trigger": "schedule",
-    "run_id": "47299775834",
+    "run_id": "47357295836",
     "run_attempt": "1"
   },
   "experiments": [
@@ -1043,7 +1043,7 @@
       "bls": {
         "status": "ok",
         "source": "U.S. Bureau of Labor Statistics (BLS)",
-        "retrieved_at": "2026-12-04T08:41:51.465279+00:00",
+        "retrieved_at": "2026-12-04T14:45:35.893653+00:00",
         "notice": "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
         "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
         "observations": {
@@ -1147,6 +1147,10 @@
           ],
           "unemployment_rate": [
             {
+              "month": "2026-11",
+              "value": 4.0
+            },
+            {
               "month": "2026-10",
               "value": 4.1
             },
@@ -1237,10 +1241,6 @@
             {
               "month": "2024-11",
               "value": 4.2
-            },
-            {
-              "month": "2024-10",
-              "value": 4.1
             }
           ]
         },
@@ -1266,7 +1266,7 @@
     },
     "execution_allowed": false,
     "purpose": "research_only",
-    "retrieved_at": 1796373715,
+    "retrieved_at": 1796395536,
     "schema_version": 2
   },
   "ohlc": {
@@ -4161,8 +4161,9 @@
       ],
       "interval": "provider_defined",
       "live": false,
-      "status": "ok",
-      "last_attempt_at": 1796363679
+      "status": "stale",
+      "last_attempt_at": 1796395536,
+      "error": "HTTPError"
     },
     "ethereum": {
       "asset": "ethereum",
@@ -7055,12 +7056,13 @@
       ],
       "interval": "provider_defined",
       "live": false,
-      "status": "ok",
-      "last_attempt_at": 1796363679
+      "status": "stale",
+      "last_attempt_at": 1796395536,
+      "error": "HTTPError"
     }
   },
   "bls_calendar_cache": {
-    "retrieved_at": 1796373715,
+    "retrieved_at": 1796395536,
     "events": []
   },
   "economic_calendar": {
@@ -7102,6 +7104,30 @@
   "news": {
     "status": "ok",
     "items": [
+      {
+        "title": "Liquidity Management Publication",
+        "url": "https://mid.ecb.europa.eu/rel/fd3f8019efcc11f19f415150e9cc524a.xml",
+        "source": "BCE",
+        "published_at": "2026-12-04T11:25:07+01:00",
+        "topics": [
+          "general"
+        ],
+        "relevance": "unclassified",
+        "importance": "unverified",
+        "trade_authorized": false
+      },
+      {
+        "title": "Liquidity Management Publication",
+        "url": "https://mid.ecb.europa.eu/rel/fd1bf288efcc11f19f415150e9cc524a.xml",
+        "source": "BCE",
+        "published_at": "2026-12-04T11:25:06+01:00",
+        "topics": [
+          "general"
+        ],
+        "relevance": "unclassified",
+        "importance": "unverified",
+        "trade_authorized": false
+      },
       {
         "title": "Compounded_EURO-SHORT-TERM-RATE_Indicators_MSG",
         "url": "https://mid.ecb.europa.eu/rel/cf03e3adefba11f197515d224d26ac36.xml",
@@ -7151,18 +7177,6 @@
         "trade_authorized": false
       },
       {
-        "title": "TIPS during T2 night-time operations",
-        "url": "https://mid.ecb.europa.eu/rel/01781cf2e80711f19ed8e97e594c5876.xml",
-        "source": "BCE",
-        "published_at": "2026-12-04T02:30:00+01:00",
-        "topics": [
-          "general"
-        ],
-        "relevance": "unclassified",
-        "importance": "unverified",
-        "trade_authorized": false
-      },
-      {
         "title": "ECMS is operating normally",
         "url": "https://mid.ecb.europa.eu/rel/0a58259ae80711f19ed8e97e594c5876.xml",
         "source": "BCE",
@@ -7177,6 +7191,18 @@
       {
         "title": "T2 is operating normally",
         "url": "https://mid.ecb.europa.eu/rel/0136ce71e80711f18f853da2a5a5ddb7.xml",
+        "source": "BCE",
+        "published_at": "2026-12-04T02:30:00+01:00",
+        "topics": [
+          "general"
+        ],
+        "relevance": "unclassified",
+        "importance": "unverified",
+        "trade_authorized": false
+      },
+      {
+        "title": "TIPS during T2 night-time operations",
+        "url": "https://mid.ecb.europa.eu/rel/01781cf2e80711f19ed8e97e594c5876.xml",
         "source": "BCE",
         "published_at": "2026-12-04T02:30:00+01:00",
         "topics": [
@@ -7309,30 +7335,6 @@
       {
         "title": "TIPS during T2 night-time operations",
         "url": "https://mid.ecb.europa.eu/rel/fe79d10ee80611f19ed8e97e594c5876.xml",
-        "source": "BCE",
-        "published_at": "2026-12-03T02:30:00+01:00",
-        "topics": [
-          "general"
-        ],
-        "relevance": "unclassified",
-        "importance": "unverified",
-        "trade_authorized": false
-      },
-      {
-        "title": "ECMS is operating normally",
-        "url": "https://mid.ecb.europa.eu/rel/04528d25e80711f19ed8e97e594c5876.xml",
-        "source": "BCE",
-        "published_at": "2026-12-03T02:30:00+01:00",
-        "topics": [
-          "general"
-        ],
-        "relevance": "unclassified",
-        "importance": "unverified",
-        "trade_authorized": false
-      },
-      {
-        "title": "T2 is operating normally",
-        "url": "https://mid.ecb.europa.eu/rel/fe119959e80611f19ed8e97e594c5876.xml",
         "source": "BCE",
         "published_at": "2026-12-03T02:30:00+01:00",
         "topics": [
@@ -7516,7 +7518,7 @@
         "price_chf": 43367,
         "stamp": 1796373679,
         "observations": 17,
-        "status": "observation_only",
+        "status": "stale_or_unverified",
         "liquidity_verified": false
       },
       {
@@ -7524,11 +7526,11 @@
         "price_chf": 1320.05,
         "stamp": 1796373679,
         "observations": 17,
-        "status": "observation_only",
+        "status": "stale_or_unverified",
         "liquidity_verified": false
       }
     ],
-    "market_error": null,
+    "market_error": "HTTPError",
     "execution_allowed": false,
     "radar": {
       "minimum_observations": 48,
@@ -7579,8 +7581,8 @@
         }
       ],
       "arbitration": {
-        "status": "insufficient_evidence",
-        "risk_veto": false,
+        "status": "risk_hold",
+        "risk_veto": true,
         "consensus_verified": false,
         "disagreements_verified": false,
         "automatic_changes_allowed": false,
@@ -7599,6 +7601,7 @@
       "analysis_at": "2026-12-01T11:53:53.438011+00:00",
       "historical": true,
       "priorities": [
+        "Examiner les alertes de risque avant toute modification.",
         "V\u00e9rifier la fra\u00eecheur des analyses avant de les exploiter.",
         "Comparer les strat\u00e9gies nettes de frais sur une p\u00e9riode ind\u00e9pendante."
       ],
@@ -7607,11 +7610,13 @@
     },
     "mode": "simulation",
     "portfolio_count": 6,
-    "alerts": [],
+    "alerts": [
+      "Market data unavailable: no new execution"
+    ],
     "ai_status": "completed",
     "automatic_strategy_promotion": false,
     "real_execution_allowed": false,
-    "review_required": false
+    "review_required": true
   },
   "audit": [
     {
@@ -7723,6 +7728,16 @@
       "agent_historical": true,
       "risk_alert_count": 0,
       "real_trading": false
+    },
+    {
+      "at": "2026-12-04T14:45:35.389780+00:00",
+      "run_id": "47357295836",
+      "trigger": "schedule",
+      "market_available": false,
+      "agent_status": "completed",
+      "agent_historical": true,
+      "risk_alert_count": 1,
+      "real_trading": false
     }
   ],
   "execution_history": [
@@ -7802,6 +7817,13 @@
       "run_attempt": "1",
       "updated_at": "2026-12-04T08:41:50.886686+00:00",
       "market_error": null
+    },
+    {
+      "trigger": "schedule",
+      "run_id": "47357295836",
+      "run_attempt": "1",
+      "updated_at": "2026-12-04T14:45:35.389780+00:00",
+      "market_error": "HTTPError"
     }
   ],
   "daily_summaries": [
@@ -7875,7 +7897,7 @@
     },
     {
       "date_utc": "2026-12-04",
-      "as_of": "2026-12-04T08:41:50.886686+00:00",
+      "as_of": "2026-12-04T14:45:35.389780+00:00",
       "mode": "simulation",
       "initial_chf": 6000,
       "equity_chf": 5960.22156517212,
@@ -7886,8 +7908,10 @@
       "max_reported_drawdown": 0.016340995607457387,
       "agents_successful": 4,
       "agents_historical": true,
-      "alerts": [],
-      "market_error": null,
+      "alerts": [
+        "Market data unavailable: no new execution"
+      ],
+      "market_error": "HTTPError",
       "real_trading": false
     }
   ]
