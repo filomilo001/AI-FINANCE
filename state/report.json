@@ -1,6 +1,6 @@
 {
   "mode": "simulation",
-  "updated_at": "2026-12-16T18:54:46.305653+00:00",
+  "updated_at": "2026-12-16T19:10:09.335214+00:00",
   "market_error": null,
   "portfolios": [
     {
@@ -9,11 +9,11 @@
       "cash": 900,
       "qty": 0.002029328384083539,
       "fees": 0.5,
-      "equity": 976.8750178458527,
+      "equity": 977.0759213558769,
       "peak": 1004.4190920030185,
-      "drawdown": 0.02742288988378072,
-      "price": 37882,
-      "stamp": 1797447285,
+      "drawdown": 0.027222870278793443,
+      "price": 37981,
+      "stamp": 1797448198,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -23,13 +23,13 @@
       "cash": 874.4120379670339,
       "qty": 0.002516884628032277,
       "fees": 6.386492653100674,
-      "equity": 969.7566614461526,
+      "equity": 970.0058330243278,
       "peak": 1004.1603990243004,
-      "drawdown": 0.03426119732622046,
-      "price": 37882,
-      "stamp": 1797447285,
+      "drawdown": 0.034013058106214134,
+      "price": 37981,
+      "stamp": 1797448198,
       "action": "WAIT",
-      "pending": "BUY"
+      "pending": "WAIT"
     },
     {
       "asset": "bitcoin",
@@ -40,10 +40,10 @@
       "equity": 997.4353832939934,
       "peak": 1006.7780644607456,
       "drawdown": 0.009279782204786424,
-      "price": 37882,
-      "stamp": 1797447285,
+      "price": 37981,
+      "stamp": 1797448198,
       "action": "WAIT",
-      "pending": "SELL"
+      "pending": "WAIT"
     },
     {
       "asset": "ethereum",
@@ -51,11 +51,11 @@
       "cash": 900,
       "qty": 0.07263675054568816,
       "fees": 0.5,
-      "equity": 984.9552170707314,
+      "equity": 985.1963710825431,
       "peak": 1004.9332289408175,
-      "drawdown": 0.01987993957682399,
-      "price": 1169.59,
-      "stamp": 1797447264,
+      "drawdown": 0.019639969392868717,
+      "price": 1172.91,
+      "stamp": 1797448198,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -65,13 +65,13 @@
       "cash": 893.6539544857071,
       "qty": 0.08302806265072304,
       "fees": 5.480673138119132,
-      "equity": 990.7627462813663,
+      "equity": 991.0383994493667,
       "peak": 1000.7351734583593,
-      "drawdown": 0.00996510109915505,
-      "price": 1169.59,
-      "stamp": 1797447264,
+      "drawdown": 0.009689650435171893,
+      "price": 1172.91,
+      "stamp": 1797448198,
       "action": "WAIT",
-      "pending": "BUY"
+      "pending": "WAIT"
     },
     {
       "asset": "ethereum",
@@ -82,28 +82,28 @@
       "equity": 978.7204660289642,
       "peak": 1000.0067382819294,
       "drawdown": 0.021286128821027983,
-      "price": 1169.59,
-      "stamp": 1797447264,
+      "price": 1172.91,
+      "stamp": 1797448198,
       "action": "WAIT",
-      "pending": "SELL"
+      "pending": "WAIT"
     }
   ],
   "research": [
     {
       "asset": "bitcoin",
       "strategy": "benchmark",
-      "net_pnl": -23.124982154147347,
+      "net_pnl": -22.924078644123142,
       "fees": 0.5,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 23.124982154147347,
+        "loss_chf": 22.924078644123142,
         "stress_equity": {
-          "0.1": 969.1875160612674,
-          "0.25": 957.6562633843895,
-          "0.5": 938.4375089229263,
+          "0.1": 969.3683292202892,
+          "0.25": 957.8069410169077,
+          "0.5": 938.5379606779385,
           "1": 900.0
         },
-        "drawdown": 0.02742288988378072,
+        "drawdown": 0.027222870278793443,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -111,18 +111,18 @@
     {
       "asset": "bitcoin",
       "strategy": "contrarian",
-      "net_pnl": -30.243338553847366,
+      "net_pnl": -29.994166975672215,
       "fees": 6.386492653100674,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 30.243338553847366,
+        "loss_chf": 29.994166975672215,
         "stress_equity": {
-          "0.1": 960.2221990982408,
-          "0.25": 945.920505576373,
-          "0.5": 922.0843497065933,
+          "0.1": 960.4464535185984,
+          "0.25": 946.1073842600043,
+          "0.5": 922.2089354956809,
           "1": 874.4120379670339
         },
-        "drawdown": 0.03426119732622046,
+        "drawdown": 0.034013058106214134,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -149,18 +149,18 @@
     {
       "asset": "ethereum",
       "strategy": "benchmark",
-      "net_pnl": -15.04478292926865,
+      "net_pnl": -14.803628917456876,
       "fees": 0.5,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 15.04478292926865,
+        "loss_chf": 14.803628917456876,
         "stress_equity": {
-          "0.1": 976.4596953636583,
-          "0.25": 963.7164128030486,
-          "0.5": 942.4776085353657,
+          "0.1": 976.6767339742888,
+          "0.25": 963.8972783119074,
+          "0.5": 942.5981855412715,
           "1": 900.0
         },
-        "drawdown": 0.01987993957682399,
+        "drawdown": 0.019639969392868717,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -168,18 +168,18 @@
     {
       "asset": "ethereum",
       "strategy": "contrarian",
-      "net_pnl": -9.237253718633724,
+      "net_pnl": -8.961600550633307,
       "fees": 5.480673138119132,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 9.237253718633724,
+        "loss_chf": 8.961600550633307,
         "stress_equity": {
-          "0.1": 981.0518671018003,
-          "0.25": 966.4855483324515,
-          "0.5": 942.2083503835368,
+          "0.1": 981.2999549530007,
+          "0.25": 966.6922882084518,
+          "0.5": 942.3461769675368,
           "1": 893.6539544857071
         },
-        "drawdown": 0.00996510109915505,
+        "drawdown": 0.009689650435171893,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -208,7 +208,7 @@
     {
       "asset": "bitcoin",
       "strategy": "benchmark",
-      "net_pnl": -23.124982154147347,
+      "net_pnl": -22.924078644123142,
       "excess_vs_benchmark": 0.0,
       "warnings": [
         "Fee drag exceeds net profit"
@@ -219,8 +219,8 @@
     {
       "asset": "bitcoin",
       "strategy": "contrarian",
-      "net_pnl": -30.243338553847366,
-      "excess_vs_benchmark": -7.118356399700019,
+      "net_pnl": -29.994166975672215,
+      "excess_vs_benchmark": -7.070088331549073,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -231,7 +231,7 @@
       "asset": "bitcoin",
       "strategy": "momentum",
       "net_pnl": -2.564616706006632,
-      "excess_vs_benchmark": 20.560365448140715,
+      "excess_vs_benchmark": 20.35946193811651,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -241,7 +241,7 @@
     {
       "asset": "ethereum",
       "strategy": "benchmark",
-      "net_pnl": -15.04478292926865,
+      "net_pnl": -14.803628917456876,
       "excess_vs_benchmark": 0.0,
       "warnings": [
         "Fee drag exceeds net profit"
@@ -252,8 +252,8 @@
     {
       "asset": "ethereum",
       "strategy": "contrarian",
-      "net_pnl": -9.237253718633724,
-      "excess_vs_benchmark": 5.807529210634925,
+      "net_pnl": -8.961600550633307,
+      "excess_vs_benchmark": 5.84202836682357,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -264,7 +264,7 @@
       "asset": "ethereum",
       "strategy": "momentum",
       "net_pnl": -21.27953397103579,
-      "excess_vs_benchmark": -6.23475104176714,
+      "excess_vs_benchmark": -6.475905053578913,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -275,7 +275,7 @@
   "real_trading": false,
   "execution": {
     "trigger": "schedule",
-    "run_id": "49877663783",
+    "run_id": "49880925525",
     "run_attempt": "1"
   },
   "experiments": [
@@ -285,7 +285,7 @@
       "strategy": "momentum",
       "threshold": 0.03,
       "train": {
-        "equity": 1014.4316069057105,
+        "equity": 1014.7275962815405,
         "fees": 0.5,
         "drawdown": 0.0,
         "cash": 900
@@ -297,18 +297,18 @@
         "cash": 1000
       },
       "benchmark": {
-        "equity": 990.7577231465652,
+        "equity": 990.7654313574791,
         "fees": 0.5,
-        "drawdown": 0.009242276853434706,
+        "drawdown": 0.009234568642520924,
         "cash": 900
       },
-      "training_count": 43,
+      "training_count": 44,
       "evaluation_count": 22,
       "promotion_allowed": false,
       "candidate_count": 6,
       "eligible_count": 6,
       "evaluation_passed": true,
-      "net_advantage_chf": 9.24227685343476
+      "net_advantage_chf": 9.234568642520912
     },
     {
       "asset": "ethereum",
@@ -316,9 +316,9 @@
       "strategy": "momentum",
       "threshold": 0.03,
       "train": {
-        "equity": 1000.0974917929907,
+        "equity": 999.4868101759945,
         "fees": 1.46041534185388,
-        "drawdown": 0.0,
+        "drawdown": 0.0006106220863542067,
         "cash": 891.6226530289221
       },
       "test": {
@@ -328,18 +328,18 @@
         "cash": 1000
       },
       "benchmark": {
-        "equity": 991.9597981809418,
+        "equity": 991.8839370773071,
         "fees": 0.5,
-        "drawdown": 0.008200901189432952,
+        "drawdown": 0.008116062922692846,
         "cash": 900
       },
-      "training_count": 43,
+      "training_count": 44,
       "evaluation_count": 22,
       "promotion_allowed": false,
       "candidate_count": 6,
       "eligible_count": 6,
       "evaluation_passed": true,
-      "net_advantage_chf": 8.040201819058211
+      "net_advantage_chf": 8.11606292269289
     }
   ],
   "history": [
@@ -606,6 +606,10 @@
         {
           "stamp": 1797447285,
           "equity": 976.8750178458527
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 977.0759213558769
         }
       ],
       "daily": {
@@ -674,8 +678,8 @@
           "equity": 979.2006281740123
         },
         "2026-12-16": {
-          "stamp": 1797447285,
-          "equity": 976.8750178458527
+          "stamp": 1797448198,
+          "equity": 977.0759213558769
         }
       },
       "trades": [
@@ -950,6 +954,10 @@
         {
           "stamp": 1797447285,
           "equity": 969.7566614461526
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 970.0058330243278
         }
       ],
       "daily": {
@@ -1018,8 +1026,8 @@
           "equity": 972.6410112298777
         },
         "2026-12-16": {
-          "stamp": 1797447285,
-          "equity": 969.7566614461526
+          "stamp": 1797448198,
+          "equity": 970.0058330243278
         }
       },
       "trades": [
@@ -1366,6 +1374,10 @@
         {
           "stamp": 1797447285,
           "equity": 997.4353832939934
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 997.4353832939934
         }
       ],
       "daily": {
@@ -1434,7 +1446,7 @@
           "equity": 997.4353832939934
         },
         "2026-12-16": {
-          "stamp": 1797447285,
+          "stamp": 1797448198,
           "equity": 997.4353832939934
         }
       },
@@ -1776,6 +1788,10 @@
         {
           "stamp": 1797447264,
           "equity": 984.9552170707314
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 985.1963710825431
         }
       ],
       "daily": {
@@ -1844,8 +1860,8 @@
           "equity": 987.3050159508845
         },
         "2026-12-16": {
-          "stamp": 1797447264,
-          "equity": 984.9552170707314
+          "stamp": 1797448198,
+          "equity": 985.1963710825431
         }
       },
       "trades": [
@@ -2120,6 +2136,10 @@
         {
           "stamp": 1797447264,
           "equity": 990.7627462813663
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 991.0383994493667
         }
       ],
       "daily": {
@@ -2188,8 +2208,8 @@
           "equity": 993.4487041081172
         },
         "2026-12-16": {
-          "stamp": 1797447264,
-          "equity": 990.7627462813663
+          "stamp": 1797448198,
+          "equity": 991.0383994493667
         }
       },
       "trades": [
@@ -2524,6 +2544,10 @@
         {
           "stamp": 1797447264,
           "equity": 978.7204660289642
+        },
+        {
+          "stamp": 1797448198,
+          "equity": 978.7204660289642
         }
       ],
       "daily": {
@@ -2592,7 +2616,7 @@
           "equity": 978.7204660289642
         },
         "2026-12-16": {
-          "stamp": 1797447264,
+          "stamp": 1797448198,
           "equity": 978.7204660289642
         }
       },
@@ -9242,20 +9266,78 @@
       ],
       "status": "partial",
       "automatic_learning": false
+    },
+    {
+      "analysis_at": "2026-12-16T19:10:09.335214+00:00",
+      "agents": [
+        {
+          "role": "critic",
+          "status": "ok",
+          "response_status": "completed",
+          "analysis": "### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette (BTC : \u22122,56 \u00e0 \u221229,99 CHF; ETH : \u22128,96 \u00e0 \u221221,28 CHF), sans d\u00e9passement de risque signal\u00e9. Le momentum BTC et le contrarien ETH d\u00e9passent leur benchmark dans cet instantan\u00e9, mais restent d\u00e9ficitaires. Les frais d\u00e9passent les pertes nettes rapport\u00e9es pour chaque strat\u00e9gie. Actions \u00ab WAIT \u00bb : aucune ex\u00e9cution n\u2019est \u00e9tablie.\n\n### Limites\nLes essais exploratoires affichent un avantage de 8,12\u20139,23 CHF sur seulement 22 observations de test, avec z\u00e9ro frais et aucune position : cela peut refl\u00e9ter un r\u00e9sultat enti\u00e8rement en liquidit\u00e9s, pas une strat\u00e9gie valid\u00e9e. Les conclusions historiques sont explicitement non v\u00e9rifi\u00e9es et ne remplacent pas cette \u00e9valuation. Aucun pair n\u2019a fourni d\u2019analyse actuelle. Les donn\u00e9es de prix, co\u00fbts et m\u00e9thode de calcul ne sont pas d\u00e9taill\u00e9es. Le compte rendu FOMC est programm\u00e9, non publi\u00e9; les titres BCE et r\u00e9f\u00e9rences de change n\u2019\u00e9tablissent aucun effet sur les cryptos.\n\n### Prochaine exp\u00e9rience\nComparer, sur p\u00e9riodes historiques puis prospectives s\u00e9par\u00e9es, les strat\u00e9gies avec co\u00fbts r\u00e9alistes, exposition comparable et nombre d\u2019op\u00e9rations document\u00e9; v\u00e9rifier si l\u2019avantage subsiste face \u00e0 un benchma",
+          "error": null,
+          "verified": false
+        },
+        {
+          "role": "risk_research",
+          "status": "incomplete",
+          "response_status": "incomplete",
+          "analysis": "**\u00c9l\u00e9ments probants**  \nLes six portefeuilles sont en perte nette (\u22122,56 \u00e0 \u221229,99 CHF); tous signalent r\u00e9serve conforme et aucun d\u00e9passement. \u00ab WAIT \u00bb ne prouve aucune ex\u00e9cution. BTC momentum et ETH contrarien d\u00e9passent leur benchmark rapport\u00e9, mais restent d\u00e9ficitaires. Les essais montrent +8,12/+9,23 CHF sur 22 observations, mais avec z\u00e9ro frais et aucune position : avantage potentiellement d\u00fb au maintien en liquidit\u00e9s, non \u00e0 un signal. Le pair rejoint ces r\u00e9serves; ses commentaires sur donn\u00e9es de prix et \u00e9v\u00e9nements ne sont pas tous \u00e9tay\u00e9s par les \u00e9l\u00e9ments fournis.\n\n**Limites**  \nCo\u00fbts, m\u00e9thode de simulation et exposition comparable ne sont pas document\u00e9s. L\u2019\u00ab avantage \u00bb ne suffit pas \u00e0 valider une strat\u00e9gie; aucune promotion n\u2019est permise. Les pertes, l\u2019exposition crypto et les frais sugg\u00e8rent des risques de baisse et de co\u00fbts. Le compte rendu FOMC est programm\u00e9, pas publi\u00e9. L\u2019indice CPI fourni est un niveau, pas un taux d\u2019inflation; les r\u00e9f\u00e9rences BCE ne sont pas des prix n\u00e9gociables. Ces donn\u00e9es macro ne prouvent pas une direction de march\u00e9.\n\n**Prochaine exp\u00e9rience**  \nEn simulation seulement, comparer benchmark et variantes sur fen\u00eatres historiques et prospectives distinctes,",
+          "error": null,
+          "verified": false
+        },
+        {
+          "role": "experimenter",
+          "status": "incomplete",
+          "response_status": "incomplete",
+          "analysis": "### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette : \u22122,56 \u00e0 \u221229,99 CHF; aucun d\u00e9passement de risque n\u2019est signal\u00e9. Momentum BTC (+20,36 CHF) et contrarien ETH (+5,84 CHF) d\u00e9passent leur r\u00e9f\u00e9rence respective dans cet instantan\u00e9, mais restent d\u00e9ficitaires. Les exp\u00e9riences momentum affichent un avantage test de 9,23 CHF (BTC) et 8,12 CHF (ETH).\n\n### Limites\nCes avantages reposent sur 22 observations de test, avec 0 frais et portefeuille enti\u00e8rement en liquidit\u00e9s : ils ne valident pas une strat\u00e9gie investie. Le bilan ponctuel contredit toute conclusion g\u00e9n\u00e9rale issue des tests. Le pair souligne aussi co\u00fbts et faiblesse de l\u2019\u00e9chantillon; j\u2019accorde, mais ses affirmations sur la m\u00e9thode ou les sources de prix ne sont pas \u00e9tablies par les donn\u00e9es. Les analyses historiques sont non v\u00e9rifi\u00e9es. Un \u00e9v\u00e9nement est seulement programm\u00e9; titres et r\u00e9f\u00e9rences FX ne prouvent aucun effet crypto.\n\n### Prochaine exp\u00e9rience\nPr\u00e9enregistrer un test : entra\u00eener sur p\u00e9riode ant\u00e9rieure, \u00e9valuer ensuite sur p\u00e9riode chronologique distincte, puis valider prospectivement sans retoucher les param\u00e8tres. Comparer momentum, contrarien et benchmark, \u00e0 exposition comparable, avec frais et glissement r\u00e9ali",
+          "error": null,
+          "verified": false
+        }
+      ],
+      "status": "partial",
+      "automatic_learning": false
     }
   ],
   "ai_team": {
     "status": "partial",
     "agents": [
       {
-        "role": "analyst",
-        "status": "error",
-        "error": "HTTPError",
-        "http_status": 400,
-        "api_error_code": "unknown"
+        "role": "critic",
+        "status": "ok",
+        "analysis": "### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette (BTC : \u22122,56 \u00e0 \u221229,99 CHF; ETH : \u22128,96 \u00e0 \u221221,28 CHF), sans d\u00e9passement de risque signal\u00e9. Le momentum BTC et le contrarien ETH d\u00e9passent leur benchmark dans cet instantan\u00e9, mais restent d\u00e9ficitaires. Les frais d\u00e9passent les pertes nettes rapport\u00e9es pour chaque strat\u00e9gie. Actions \u00ab WAIT \u00bb : aucune ex\u00e9cution n\u2019est \u00e9tablie.\n\n### Limites\nLes essais exploratoires affichent un avantage de 8,12\u20139,23 CHF sur seulement 22 observations de test, avec z\u00e9ro frais et aucune position : cela peut refl\u00e9ter un r\u00e9sultat enti\u00e8rement en liquidit\u00e9s, pas une strat\u00e9gie valid\u00e9e. Les conclusions historiques sont explicitement non v\u00e9rifi\u00e9es et ne remplacent pas cette \u00e9valuation. Aucun pair n\u2019a fourni d\u2019analyse actuelle. Les donn\u00e9es de prix, co\u00fbts et m\u00e9thode de calcul ne sont pas d\u00e9taill\u00e9es. Le compte rendu FOMC est programm\u00e9, non publi\u00e9; les titres BCE et r\u00e9f\u00e9rences de change n\u2019\u00e9tablissent aucun effet sur les cryptos.\n\n### Prochaine exp\u00e9rience\nComparer, sur p\u00e9riodes historiques puis prospectives s\u00e9par\u00e9es, les strat\u00e9gies avec co\u00fbts r\u00e9alistes, exposition comparable et nombre d\u2019op\u00e9rations document\u00e9; v\u00e9rifier si l\u2019avantage subsiste face \u00e0 un benchmark en liquidit\u00e9s et \u00e0 exposition constante. Aucun r\u00e9glage ni ordre.",
+        "memory_sessions_received": 3,
+        "peer_roles_reviewed_input": [],
+        "response_status": "completed",
+        "incomplete_reason": null,
+        "output_tokens": 293
+      },
+      {
+        "role": "risk_research",
+        "status": "incomplete",
+        "analysis": "**\u00c9l\u00e9ments probants**  \nLes six portefeuilles sont en perte nette (\u22122,56 \u00e0 \u221229,99 CHF); tous signalent r\u00e9serve conforme et aucun d\u00e9passement. \u00ab WAIT \u00bb ne prouve aucune ex\u00e9cution. BTC momentum et ETH contrarien d\u00e9passent leur benchmark rapport\u00e9, mais restent d\u00e9ficitaires. Les essais montrent +8,12/+9,23 CHF sur 22 observations, mais avec z\u00e9ro frais et aucune position : avantage potentiellement d\u00fb au maintien en liquidit\u00e9s, non \u00e0 un signal. Le pair rejoint ces r\u00e9serves; ses commentaires sur donn\u00e9es de prix et \u00e9v\u00e9nements ne sont pas tous \u00e9tay\u00e9s par les \u00e9l\u00e9ments fournis.\n\n**Limites**  \nCo\u00fbts, m\u00e9thode de simulation et exposition comparable ne sont pas document\u00e9s. L\u2019\u00ab avantage \u00bb ne suffit pas \u00e0 valider une strat\u00e9gie; aucune promotion n\u2019est permise. Les pertes, l\u2019exposition crypto et les frais sugg\u00e8rent des risques de baisse et de co\u00fbts. Le compte rendu FOMC est programm\u00e9, pas publi\u00e9. L\u2019indice CPI fourni est un niveau, pas un taux d\u2019inflation; les r\u00e9f\u00e9rences BCE ne sont pas des prix n\u00e9gociables. Ces donn\u00e9es macro ne prouvent pas une direction de march\u00e9.\n\n**Prochaine exp\u00e9rience**  \nEn simulation seulement, comparer benchmark et variantes sur fen\u00eatres historiques et prospectives distinctes, avec frais r\u00e9alistes, exposition contr\u00f4l\u00e9e et comptabilisation compl\u00e8te des transactions. Tester chocs de prix graduels et extr\u00eames, co\u00fbts major\u00e9s, \u00e9carts de prix et liquidit\u00e9 r\u00e9duite; mesurer pertes et r\u00e9serve sans rel\u00e2cher aucune limite. V\u00e9rifier s\u00e9par\u00e9ment si le rendement hors march\u00e9 explique les r\u00e9sultats sans frais. Analyser en priorit\u00e9 BTC et ETH sans pr\u00e9sumer de signal ni d\u2019ex\u00e9cution. No orders, no parameter changes. (Je ne peux pas r\u00e9ellement ex\u00e9cuter d\u2019ordres.)** \n \n\n**\u00c9l\u00e9ments probants**  \nLes six portefeu",
+        "memory_sessions_received": 3,
+        "peer_roles_reviewed_input": [
+          "critic"
+        ],
+        "response_status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 400
+      },
+      {
+        "role": "experimenter",
+        "status": "incomplete",
+        "analysis": "### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette : \u22122,56 \u00e0 \u221229,99 CHF; aucun d\u00e9passement de risque n\u2019est signal\u00e9. Momentum BTC (+20,36 CHF) et contrarien ETH (+5,84 CHF) d\u00e9passent leur r\u00e9f\u00e9rence respective dans cet instantan\u00e9, mais restent d\u00e9ficitaires. Les exp\u00e9riences momentum affichent un avantage test de 9,23 CHF (BTC) et 8,12 CHF (ETH).\n\n### Limites\nCes avantages reposent sur 22 observations de test, avec 0 frais et portefeuille enti\u00e8rement en liquidit\u00e9s : ils ne valident pas une strat\u00e9gie investie. Le bilan ponctuel contredit toute conclusion g\u00e9n\u00e9rale issue des tests. Le pair souligne aussi co\u00fbts et faiblesse de l\u2019\u00e9chantillon; j\u2019accorde, mais ses affirmations sur la m\u00e9thode ou les sources de prix ne sont pas \u00e9tablies par les donn\u00e9es. Les analyses historiques sont non v\u00e9rifi\u00e9es. Un \u00e9v\u00e9nement est seulement programm\u00e9; titres et r\u00e9f\u00e9rences FX ne prouvent aucun effet crypto.\n\n### Prochaine exp\u00e9rience\nPr\u00e9enregistrer un test : entra\u00eener sur p\u00e9riode ant\u00e9rieure, \u00e9valuer ensuite sur p\u00e9riode chronologique distincte, puis valider prospectivement sans retoucher les param\u00e8tres. Comparer momentum, contrarien et benchmark, \u00e0 exposition comparable, avec frais et glissement r\u00e9alistes; rapporter op\u00e9rations, rendement net et drawdown. Hypoth\u00e8se r\u00e9futable : l\u2019avantage test persiste apr\u00e8s co\u00fbts. Simulation uniquement. \nurn:final\u2640\u2640\u2640\u2640\u2640\u2640\n### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette (\u22122,56 \u00e0 \u221229,99 CHF), sans d\u00e9passement de risque signal\u00e9. Momentum BTC (+20,36 CHF) et contrarien ETH (+5,84 CHF) d\u00e9passent ponctuellement leur benchmark, mais restent perdants. Les essais exploratoires montrent un avantage test de 9,23 CHF pour BTC et 8,12",
+        "memory_sessions_received": 3,
+        "peer_roles_reviewed_input": [
+          "critic"
+        ],
+        "response_status": "incomplete",
+        "incomplete_reason": "max_output_tokens",
+        "output_tokens": 400
       }
     ],
-    "analysis_at": "2026-12-16T18:54:46.305653+00:00",
+    "analysis_at": "2026-12-16T19:10:09.335214+00:00",
     "eligible_this_run": true,
     "historical": false
   },
@@ -9275,8 +9357,8 @@
       },
       {
         "role": "critic",
-        "attempts": 4,
-        "responses": 4,
+        "attempts": 5,
+        "responses": 5,
         "incomplete": 0,
         "errors": 0,
         "empty": 0,
@@ -9287,24 +9369,24 @@
       },
       {
         "role": "risk_research",
-        "attempts": 4,
+        "attempts": 5,
         "responses": 3,
-        "incomplete": 1,
+        "incomplete": 2,
         "errors": 0,
         "empty": 0,
-        "response_rate": 0.75,
+        "response_rate": 0.6,
         "research_quality": null,
         "profit_attribution": null,
         "ranking_allowed": false
       },
       {
         "role": "experimenter",
-        "attempts": 4,
+        "attempts": 5,
         "responses": 2,
-        "incomplete": 2,
+        "incomplete": 3,
         "errors": 0,
         "empty": 0,
-        "response_rate": 0.5,
+        "response_rate": 0.4,
         "research_quality": null,
         "profit_attribution": null,
         "ranking_allowed": false
@@ -9319,17 +9401,17 @@
     "assets": [
       {
         "asset": "bitcoin",
-        "price_chf": 37882,
-        "stamp": 1797447285,
-        "observations": 65,
+        "price_chf": 37981,
+        "stamp": 1797448198,
+        "observations": 66,
         "status": "observation_only",
         "liquidity_verified": false
       },
       {
         "asset": "ethereum",
-        "price_chf": 1169.59,
-        "stamp": 1797447264,
-        "observations": 65,
+        "price_chf": 1172.91,
+        "stamp": 1797448198,
+        "observations": 66,
         "status": "observation_only",
         "liquidity_verified": false
       }
@@ -9350,7 +9432,12 @@
     "collaboration": {
       "mode": "shared_review",
       "round_status": "incomplete",
-      "briefs": [],
+      "briefs": [
+        {
+          "role": "critic",
+          "analysis": "### \u00c9l\u00e9ments probants\nLes six portefeuilles sont en perte nette (BTC : \u22122,56 \u00e0 \u221229,99 CHF; ETH : \u22128,96 \u00e0 \u221221,28 CHF), sans d\u00e9passement de risque signal\u00e9. Le momentum BTC et le contrarien ETH d\u00e9passent leur benchmark dans cet instantan\u00e9, mais restent d\u00e9ficitaires. Les frais d\u00e9passent les pertes nettes rapport\u00e9es pour chaque strat\u00e9gie. Actions \u00ab WAIT \u00bb : aucune ex\u00e9cution n\u2019est \u00e9tablie.\n\n### Limites\nLes essais exploratoires affichent un avantage de 8,12\u20139,23 CHF sur seulement 22 observations de test, avec z\u00e9ro frais et aucune position : cela peut refl\u00e9ter un r\u00e9sultat enti\u00e8rement en liquidit\u00e9s, pas une strat\u00e9gie valid\u00e9e. Les conclusions historiques sont explicitement non v\u00e9rifi\u00e9es et ne remplacent pas cette \u00e9valuation. Aucun pair n\u2019a fourni d\u2019analyse actuelle. Les donn\u00e9es de prix, co\u00fbts et m\u00e9thode de calcul ne sont pas d\u00e9taill\u00e9es. Le compte rendu FOMC est programm\u00e9, non publi\u00e9; les titres BCE et r\u00e9f\u00e9rences de change n\u2019\u00e9tablissent aucun effet sur les cryptos.\n\n### Prochaine exp\u00e9rience\nComparer, sur p\u00e9riodes historiques puis prospectives s\u00e9par\u00e9es, les strat\u00e9gies avec co\u00fbts r\u00e9alistes, exposition comparable et nombre d\u2019op\u00e9rations document\u00e9; v\u00e9rifier si l\u2019avantage subsiste face \u00e0 un benchmark en liquidit\u00e9s et \u00e0 exposition constante. Aucun r\u00e9glage ni ordre."
+        }
+      ],
       "review_questions": [
         "Les conclusions reposent-elles sur les m\u00eames observations dat\u00e9es ?",
         "Les frais et les risques sont-ils pris en compte ?",
@@ -9372,14 +9459,15 @@
     },
     "director": {
       "type": "rule_based",
-      "available_roles": [],
+      "available_roles": [
+        "critic"
+      ],
       "missing_roles": [
         "analyst",
-        "critic",
         "risk_research",
         "experimenter"
       ],
-      "analysis_at": "2026-12-16T18:54:46.305653+00:00",
+      "analysis_at": "2026-12-16T19:10:09.335214+00:00",
       "historical": false,
       "priorities": [
         "Compl\u00e9ter les analyses manquantes dans les limites du quota.",
@@ -9996,6 +10084,16 @@
       "agent_historical": false,
       "risk_alert_count": 0,
       "real_trading": false
+    },
+    {
+      "at": "2026-12-16T19:10:09.335214+00:00",
+      "run_id": "49880925525",
+      "trigger": "schedule",
+      "market_available": true,
+      "agent_status": "partial",
+      "agent_historical": false,
+      "risk_alert_count": 0,
+      "real_trading": false
     }
   ],
   "execution_history": [
@@ -10418,6 +10516,13 @@
       "run_attempt": "1",
       "updated_at": "2026-12-16T18:54:46.305653+00:00",
       "market_error": null
+    },
+    {
+      "trigger": "schedule",
+      "run_id": "49880925525",
+      "run_attempt": "1",
+      "updated_at": "2026-12-16T19:10:09.335214+00:00",
+      "market_error": null
     }
   ],
   "daily_summaries": [
@@ -10695,16 +10800,16 @@
     },
     {
       "date_utc": "2026-12-16",
-      "as_of": "2026-12-16T18:54:46.305653+00:00",
+      "as_of": "2026-12-16T19:10:09.335214+00:00",
       "mode": "simulation",
       "initial_chf": 6000,
-      "equity_chf": 5898.50549196706,
-      "net_result_chf": -101.49450803293985,
-      "return_pct": -1.6915751338823308,
+      "equity_chf": 5899.4723742350725,
+      "net_result_chf": -100.5276257649275,
+      "return_pct": -1.6754604294154585,
       "fees_chf": 24.777496692340193,
       "cash_chf": 5544.2218417756985,
-      "max_reported_drawdown": 0.03426119732622046,
-      "agents_successful": 0,
+      "max_reported_drawdown": 0.034013058106214134,
+      "agents_successful": 1,
       "agents_historical": false,
       "alerts": [],
       "market_error": null,
