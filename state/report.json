@@ -1,6 +1,6 @@
 {
   "mode": "simulation",
-  "updated_at": "2026-12-29T21:37:23.540531+00:00",
+  "updated_at": "2026-12-30T00:34:40.197757+00:00",
   "market_error": null,
   "portfolios": [
     {
@@ -9,11 +9,11 @@
       "cash": 900,
       "qty": 0.002029328384083539,
       "fees": 0.5,
-      "equity": 984.5134098835431,
+      "equity": 984.6209642878995,
       "peak": 1004.4190920030185,
-      "drawdown": 0.01981810409415785,
-      "price": 41646,
-      "stamp": 1798580193,
+      "drawdown": 0.01971102289148785,
+      "price": 41699,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -23,11 +23,11 @@
       "cash": 872.2532610315424,
       "qty": 0.00235174549150299,
       "fees": 11.388207341867046,
-      "equity": 970.1940537706759,
+      "equity": 970.3186962817256,
       "peak": 1004.1603990243004,
-      "drawdown": 0.03382561718887567,
-      "price": 41646,
-      "stamp": 1798580193,
+      "drawdown": 0.033701491091918556,
+      "price": 41699,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -40,8 +40,8 @@
       "equity": 996.4929504686103,
       "peak": 1006.7780644607456,
       "drawdown": 0.010215870165630081,
-      "price": 41646,
-      "stamp": 1798580193,
+      "price": 41699,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -51,11 +51,11 @@
       "cash": 900,
       "qty": 0.07263675054568816,
       "fees": 0.5,
-      "equity": 996.8088083922822,
+      "equity": 997.0448778315557,
       "peak": 1004.9332289408175,
-      "drawdown": 0.008084537673312076,
-      "price": 1332.78,
-      "stamp": 1798580213,
+      "drawdown": 0.007849627101669143,
+      "price": 1336.03,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -65,11 +65,11 @@
       "cash": 898.9327393332646,
       "qty": 0.07420167941891509,
       "fees": 14.529812760468664,
-      "equity": 997.8272536292063,
+      "equity": 998.0684090873177,
       "peak": 1001.3508247075032,
-      "drawdown": 0.00351881777230878,
-      "price": 1332.78,
-      "stamp": 1798580213,
+      "drawdown": 0.003277987633499291,
+      "price": 1336.03,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     },
@@ -82,8 +82,8 @@
       "equity": 967.1681289933942,
       "peak": 1000.0067382819294,
       "drawdown": 0.03283838801421857,
-      "price": 1332.78,
-      "stamp": 1798580213,
+      "price": 1336.03,
+      "stamp": 1798590864,
       "action": "WAIT",
       "pending": "WAIT"
     }
@@ -92,18 +92,18 @@
     {
       "asset": "bitcoin",
       "strategy": "benchmark",
-      "net_pnl": -15.48659011645691,
+      "net_pnl": -15.379035712100517,
       "fees": 0.5,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 15.48659011645691,
+        "loss_chf": 15.379035712100517,
         "stress_equity": {
-          "0.1": 976.0620688951888,
-          "0.25": 963.3850574126573,
-          "0.5": 942.2567049417715,
+          "0.1": 976.1588678591095,
+          "0.25": 963.4657232159246,
+          "0.5": 942.3104821439497,
           "1": 900.0
         },
-        "drawdown": 0.01981810409415785,
+        "drawdown": 0.01971102289148785,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -111,18 +111,18 @@
     {
       "asset": "bitcoin",
       "strategy": "contrarian",
-      "net_pnl": -29.80594622932415,
+      "net_pnl": -29.68130371827442,
       "fees": 11.388207341867046,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 29.80594622932415,
+        "loss_chf": 29.68130371827442,
         "stress_equity": {
-          "0.1": 960.3999744967625,
-          "0.25": 945.7088555858925,
-          "0.5": 921.2236574011091,
+          "0.1": 960.5121527567072,
+          "0.25": 945.8023374691797,
+          "0.5": 921.2859786566339,
           "1": 872.2532610315424
         },
-        "drawdown": 0.03382561718887567,
+        "drawdown": 0.033701491091918556,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -149,18 +149,18 @@
     {
       "asset": "ethereum",
       "strategy": "benchmark",
-      "net_pnl": -3.1911916077177693,
+      "net_pnl": -2.9551221684442908,
       "fees": 0.5,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 3.1911916077177693,
+        "loss_chf": 2.9551221684442908,
         "stress_equity": {
-          "0.1": 987.1279275530541,
-          "0.25": 972.6066062942117,
-          "0.5": 948.4044041961412,
+          "0.1": 987.3403900484002,
+          "0.25": 972.7836583736669,
+          "0.5": 948.5224389157779,
           "1": 900.0
         },
-        "drawdown": 0.008084537673312076,
+        "drawdown": 0.007849627101669143,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -168,18 +168,18 @@
     {
       "asset": "ethereum",
       "strategy": "contrarian",
-      "net_pnl": -2.172746370793675,
+      "net_pnl": -1.9315909126822817,
       "fees": 14.529812760468664,
       "risk": {
         "reserve_ok": true,
-        "loss_chf": 2.172746370793675,
+        "loss_chf": 1.9315909126822817,
         "stress_equity": {
-          "0.1": 987.9378021996122,
-          "0.25": 973.1036250552208,
-          "0.5": 948.3799964812355,
+          "0.1": 988.1548421119124,
+          "0.25": 973.2844916488045,
+          "0.5": 948.5005742102912,
           "1": 898.9327393332646
         },
-        "drawdown": 0.00351881777230878,
+        "drawdown": 0.003277987633499291,
         "breach": false
       },
       "research_note": "Review fee drag and compare with benchmark; no automatic parameter promotion."
@@ -208,7 +208,7 @@
     {
       "asset": "bitcoin",
       "strategy": "benchmark",
-      "net_pnl": -15.48659011645691,
+      "net_pnl": -15.379035712100517,
       "excess_vs_benchmark": 0.0,
       "warnings": [
         "Fee drag exceeds net profit"
@@ -219,8 +219,8 @@
     {
       "asset": "bitcoin",
       "strategy": "contrarian",
-      "net_pnl": -29.80594622932415,
-      "excess_vs_benchmark": -14.31935611286724,
+      "net_pnl": -29.68130371827442,
+      "excess_vs_benchmark": -14.302268006173904,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -231,7 +231,7 @@
       "asset": "bitcoin",
       "strategy": "momentum",
       "net_pnl": -3.5070495313897254,
-      "excess_vs_benchmark": 11.979540585067184,
+      "excess_vs_benchmark": 11.871986180710792,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -241,7 +241,7 @@
     {
       "asset": "ethereum",
       "strategy": "benchmark",
-      "net_pnl": -3.1911916077177693,
+      "net_pnl": -2.9551221684442908,
       "excess_vs_benchmark": 0.0,
       "warnings": [
         "Fee drag exceeds net profit"
@@ -252,8 +252,8 @@
     {
       "asset": "ethereum",
       "strategy": "contrarian",
-      "net_pnl": -2.172746370793675,
-      "excess_vs_benchmark": 1.0184452369240944,
+      "net_pnl": -1.9315909126822817,
+      "excess_vs_benchmark": 1.023531255762009,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -264,7 +264,7 @@
       "asset": "ethereum",
       "strategy": "momentum",
       "net_pnl": -32.83187100660575,
-      "excess_vs_benchmark": -29.640679398887983,
+      "excess_vs_benchmark": -29.87674883816146,
       "warnings": [
         "Fee drag exceeds net profit"
       ],
@@ -275,7 +275,7 @@
   "real_trading": false,
   "execution": {
     "trigger": "schedule",
-    "run_id": "52619119246",
+    "run_id": "52646936868",
     "run_attempt": "1"
   },
   "experiments": [
@@ -285,61 +285,61 @@
       "strategy": "momentum",
       "threshold": 0.03,
       "train": {
-        "equity": 1008.5990059251903,
+        "equity": 1007.8817402079623,
         "fees": 1.5501702523240373,
-        "drawdown": 0.006039640962568038,
+        "drawdown": 0.006746496398309043,
         "cash": 909.4838802124834
       },
       "test": {
-        "equity": 999.6675245333846,
+        "equity": 999.794364537233,
         "fees": 0.5,
-        "drawdown": 0.0039013100048822524,
+        "drawdown": 0.003774922822572413,
         "cash": 900
       },
       "benchmark": {
-        "equity": 1005.9058195108237,
+        "equity": 1006.2632987578435,
         "fees": 0.5,
-        "drawdown": 0.00411888820534001,
+        "drawdown": 0.003992908571460285,
         "cash": 900
       },
-      "training_count": 114,
+      "training_count": 115,
       "evaluation_count": 58,
       "promotion_allowed": false,
       "candidate_count": 6,
       "eligible_count": 6,
       "evaluation_passed": false,
-      "net_advantage_chf": -6.238294977439068
+      "net_advantage_chf": -6.468934220610436
     },
     {
       "asset": "ethereum",
       "status": "exploratory",
       "strategy": "contrarian",
-      "threshold": 0.02,
+      "threshold": 0.03,
       "train": {
-        "equity": 997.9415480014263,
-        "fees": 4.5078338277283665,
-        "drawdown": 0.002058451998573685,
-        "cash": 899.558931717945
+        "equity": 996.1774425241684,
+        "fees": 1.9858162940912987,
+        "drawdown": 0.0038225574758316005,
+        "cash": 996.1774425241684
       },
       "test": {
-        "equity": 999.5926596271986,
-        "fees": 0.5,
-        "drawdown": 0.0041570196854567865,
-        "cash": 900
+        "equity": 1000.0,
+        "fees": 0,
+        "drawdown": 0.0,
+        "cash": 1000
       },
       "benchmark": {
-        "equity": 1004.4325697140562,
+        "equity": 1004.5571334188028,
         "fees": 0.5,
-        "drawdown": 0.0043372492473134905,
+        "drawdown": 0.004080283292581033,
         "cash": 900
       },
-      "training_count": 114,
+      "training_count": 115,
       "evaluation_count": 58,
       "promotion_allowed": false,
       "candidate_count": 6,
       "eligible_count": 6,
       "evaluation_passed": false,
-      "net_advantage_chf": -4.8399100868575715
+      "net_advantage_chf": -4.557133418802778
     }
   ],
   "history": [
@@ -347,10 +347,6 @@
       "asset": "bitcoin",
       "strategy": "benchmark",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 999.3133017886643
-        },
         {
           "stamp": 1796073138,
           "equity": 1000.2934673981766
@@ -1018,6 +1014,10 @@
         {
           "stamp": 1798580193,
           "equity": 984.5134098835431
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 984.6209642878995
         }
       ],
       "daily": {
@@ -1140,6 +1140,10 @@
         "2026-12-29": {
           "stamp": 1798580193,
           "equity": 984.5134098835431
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
+          "equity": 984.6209642878995
         }
       },
       "trades": []
@@ -1148,10 +1152,6 @@
       "asset": "bitcoin",
       "strategy": "contrarian",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 999.6037984781542
-        },
         {
           "stamp": 1796073138,
           "equity": 1000.5868311242023
@@ -1819,6 +1819,10 @@
         {
           "stamp": 1798580193,
           "equity": 970.1940537706759
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 970.3186962817256
         }
       ],
       "daily": {
@@ -1941,6 +1945,10 @@
         "2026-12-29": {
           "stamp": 1798580193,
           "equity": 970.1940537706759
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
+          "equity": 970.3186962817256
         }
       },
       "trades": [
@@ -2082,10 +2090,6 @@
       "asset": "bitcoin",
       "strategy": "momentum",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 1000
-        },
         {
           "stamp": 1796073138,
           "equity": 1000
@@ -2753,6 +2757,10 @@
         {
           "stamp": 1798580193,
           "equity": 996.4929504686103
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 996.4929504686103
         }
       ],
       "daily": {
@@ -2874,6 +2882,10 @@
         },
         "2026-12-29": {
           "stamp": 1798580193,
+          "equity": 996.4929504686103
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
           "equity": 996.4929504686103
         }
       },
@@ -3016,10 +3028,6 @@
       "asset": "ethereum",
       "strategy": "benchmark",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 999.323492696174
-        },
         {
           "stamp": 1796073138,
           "equity": 1000.2140192578642
@@ -3687,6 +3695,10 @@
         {
           "stamp": 1798580213,
           "equity": 996.8088083922822
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 997.0448778315557
         }
       ],
       "daily": {
@@ -3809,6 +3821,10 @@
         "2026-12-29": {
           "stamp": 1798580213,
           "equity": 996.8088083922822
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
+          "equity": 997.0448778315557
         }
       },
       "trades": []
@@ -3817,10 +3833,6 @@
       "asset": "ethereum",
       "strategy": "contrarian",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 1000.0
-        },
         {
           "stamp": 1796073138,
           "equity": 1000.0
@@ -4488,6 +4500,10 @@
         {
           "stamp": 1798580213,
           "equity": 997.8272536292063
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 998.0684090873177
         }
       ],
       "daily": {
@@ -4610,6 +4626,10 @@
         "2026-12-29": {
           "stamp": 1798580213,
           "equity": 997.8272536292063
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
+          "equity": 998.0684090873177
         }
       },
       "trades": [
@@ -4793,10 +4813,6 @@
       "asset": "ethereum",
       "strategy": "momentum",
       "points": [
-        {
-          "stamp": 1796066813,
-          "equity": 1000.0
-        },
         {
           "stamp": 1796073138,
           "equity": 1000.0
@@ -5464,6 +5480,10 @@
         {
           "stamp": 1798580213,
           "equity": 967.1681289933942
+        },
+        {
+          "stamp": 1798590864,
+          "equity": 967.1681289933942
         }
       ],
       "daily": {
@@ -5585,6 +5605,10 @@
         },
         "2026-12-29": {
           "stamp": 1798580213,
+          "equity": 967.1681289933942
+        },
+        "2026-12-30": {
+          "stamp": 1798590864,
           "equity": 967.1681289933942
         }
       },
@@ -5861,7 +5885,7 @@
       "bls": {
         "status": "ok",
         "source": "U.S. Bureau of Labor Statistics (BLS)",
-        "retrieved_at": "2026-12-29T21:37:24.734613+00:00",
+        "retrieved_at": "2026-12-30T00:34:41.261531+00:00",
         "notice": "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
         "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
         "observations": {
@@ -6067,7 +6091,7 @@
       "eurostat": {
         "status": "unavailable",
         "source": "Eurostat",
-        "access_date": "2026-12-29",
+        "access_date": "2026-12-30",
         "dataset_links": {
           "inflation": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table",
           "unemployment": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table"
@@ -6084,7 +6108,7 @@
     },
     "execution_allowed": false,
     "purpose": "research_only",
-    "retrieved_at": 1798580245,
+    "retrieved_at": 1798590881,
     "schema_version": 2
   },
   "ohlc": {
@@ -11878,7 +11902,7 @@
     }
   },
   "bls_calendar_cache": {
-    "retrieved_at": 1798580245,
+    "retrieved_at": 1798590881,
     "events": []
   },
   "economic_calendar": {
@@ -11900,6 +11924,18 @@
   "news": {
     "status": "ok",
     "items": [
+      {
+        "title": "ECMS is closed",
+        "url": "https://mid.ecb.europa.eu/rel/a5440366fe0711f1ae78794cd4d5f305.xml",
+        "source": "BCE",
+        "published_at": "2026-12-30T00:30:00+01:00",
+        "topics": [
+          "general"
+        ],
+        "relevance": "unclassified",
+        "importance": "unverified",
+        "trade_authorized": false
+      },
       {
         "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
@@ -12139,18 +12175,6 @@
         "relevance": "unclassified",
         "importance": "unverified",
         "trade_authorized": false
-      },
-      {
-        "title": "Liquidity Management Publication",
-        "url": "https://mid.ecb.europa.eu/rel/f53acf7602a811f2a8bbab6030cb2165.xml",
-        "source": "BCE",
-        "published_at": "2026-12-28T11:25:09+01:00",
-        "topics": [
-          "general"
-        ],
-        "relevance": "unclassified",
-        "importance": "unverified",
-        "trade_authorized": false
       }
     ],
     "diagnostics": {
@@ -12176,7 +12200,7 @@
       "title": "Compte rendu FOMC",
       "source": "Federal Reserve",
       "scheduled_at": "2026-12-30T19:00:00+00:00",
-      "minutes_remaining": 1282,
+      "minutes_remaining": 1105,
       "level": "upcoming",
       "importance": "unverified",
       "trade_authorized": false
@@ -12412,7 +12436,7 @@
       }
     ],
     "analysis_at": "2026-12-17T19:43:06.752735+00:00",
-    "eligible_this_run": true,
+    "eligible_this_run": false,
     "historical": true,
     "latest_attempt_status": "partial",
     "latest_attempt_at": "2026-12-29T21:37:23.540531+00:00"
@@ -12477,16 +12501,16 @@
     "assets": [
       {
         "asset": "bitcoin",
-        "price_chf": 41646,
-        "stamp": 1798580193,
+        "price_chf": 41699,
+        "stamp": 1798590864,
         "observations": 168,
         "status": "observation_only",
         "liquidity_verified": false
       },
       {
         "asset": "ethereum",
-        "price_chf": 1332.78,
-        "stamp": 1798580213,
+        "price_chf": 1336.03,
+        "stamp": 1798590864,
         "observations": 168,
         "status": "observation_only",
         "liquidity_verified": false
@@ -14240,6 +14264,16 @@
       "agent_historical": true,
       "risk_alert_count": 0,
       "real_trading": false
+    },
+    {
+      "at": "2026-12-30T00:34:40.197757+00:00",
+      "run_id": "52646936868",
+      "trigger": "schedule",
+      "market_available": true,
+      "agent_status": "partial",
+      "agent_historical": true,
+      "risk_alert_count": 0,
+      "real_trading": false
     }
   ],
   "execution_history": [
@@ -15411,26 +15445,16 @@
       "run_attempt": "1",
       "updated_at": "2026-12-29T21:37:23.540531+00:00",
       "market_error": null
+    },
+    {
+      "trigger": "schedule",
+      "run_id": "52646936868",
+      "run_attempt": "1",
+      "updated_at": "2026-12-30T00:34:40.197757+00:00",
+      "market_error": null
     }
   ],
   "daily_summaries": [
-    {
-      "date_utc": "2026-11-30",
-      "as_of": "2026-11-30T21:12:21.061734+00:00",
-      "mode": "simulation",
-      "initial_chf": 6000,
-      "equity_chf": 6001.094317780243,
-      "net_result_chf": 1.0943177802428181,
-      "return_pct": 0.018238629670713637,
-      "fees_chf": 1.5,
-      "cash_chf": 5700,
-      "max_reported_drawdown": 0.0,
-      "agents_successful": 0,
-      "agents_historical": true,
-      "alerts": [],
-      "market_error": null,
-      "real_trading": false
-    },
     {
       "date_utc": "2026-12-01",
       "as_of": "2026-12-01T19:25:12.674865+00:00",
@@ -15918,6 +15942,23 @@
       "fees_chf": 52.80073909460709,
       "cash_chf": 5534.847079826812,
       "max_reported_drawdown": 0.03382561718887567,
+      "agents_successful": 2,
+      "agents_historical": true,
+      "alerts": [],
+      "market_error": null,
+      "real_trading": false
+    },
+    {
+      "date_utc": "2026-12-30",
+      "as_of": "2026-12-30T00:34:40.197757+00:00",
+      "mode": "simulation",
+      "initial_chf": 6000,
+      "equity_chf": 5913.7140269505035,
+      "net_result_chf": -86.28597304949653,
+      "return_pct": -1.4380995508249421,
+      "fees_chf": 52.80073909460709,
+      "cash_chf": 5534.847079826812,
+      "max_reported_drawdown": 0.033701491091918556,
       "agents_successful": 2,
       "agents_historical": true,
       "alerts": [],
